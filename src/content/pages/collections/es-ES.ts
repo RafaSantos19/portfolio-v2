@@ -1,7 +1,16 @@
 import type { CollectionContent } from "../types";
 
-// TODO: substituir os textos provisórios em inglês pelo conteúdo em espanhol.
 export const collections = {
-  work: { eyebrow: "Work", title: "Case studies,", titleMuted: "beyond screenshots.", description: "Products and internal systems, with room for the problem, the decisions and the result." },
-  writing: { eyebrow: "Writing", title: "Notes on building software,", titleMuted: "in public.", description: "Architecture, engineering and product through project problems and decisions." },
+  "work": {
+    "eyebrow": "Proyectos",
+    "title": "Sistemas internos,",
+    "titleMuted": "web e IoT.",
+    "description": "Desde la gestión de contenido en SMUL hasta los proyectos académicos de Fatec Zona Leste: contexto, alcance y mi participación en cada solución."
+  },
+  "writing": {
+    "eyebrow": "Artículos",
+    "title": "Notas sobre backend,",
+    "titleMuted": "sistemas y producto.",
+    "description": "Temas en preparación sobre CMS, requisitos, componentes y decisiones de arquitectura. Los artículos completos se añadirán aquí."
+  }
 } satisfies CollectionContent;

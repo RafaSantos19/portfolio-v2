@@ -18,11 +18,11 @@
     "lightTheme": "Claro",
     "resume": "Currículum",
     "portraitPending": "Retrato en preparación",
-    "projectImagePending": "Imagen del proyecto en preparación",
+    "projectImagePending": "Sin imagen disponible",
     "preview": "En preparación",
-    "previewNotice": "Esta es una vista previa del portafolio. Los proyectos y artículos todavía están en preparación.",
+    "previewNotice": "Los artículos listados son temas en preparación; los textos completos aún no se han publicado.",
     "contactPending": "Los canales de contacto estarán disponibles pronto.",
-    "available": "Disponible para proyectos freelance seleccionados",
+    "available": "Desarrollo backend y Full Stack",
     "location": "São Paulo, Brasil",
     "socialNavigation": "Redes y contacto",
     "stack": "Tecnologías",
@@ -38,12 +38,16 @@
     "stackLabel": "Stack",
     "caseStudy": "Ver caso de estudio",
     "drafts": "En preparación",
-    "minutesRead": "min de lectura"
+    "minutesRead": "min de lectura",
+    "projectDraft": "Caso de estudio en preparación",
+    "projectPreviewNotice": "Los resúmenes presentan el contexto de cada proyecto. Los casos de estudio completos todavía están en preparación.",
+    "sourceCode": "Ver código en GitHub"
   },
   "projectCategories": {
     "professional": "Profesional",
     "personal": "Personal",
-    "freelance": "Freelance"
+    "freelance": "Freelance",
+    "academic": "Académico"
   },
   "articleCategories": {
     "architecture": "Arquitectura",

@@ -73,3 +73,20 @@
     gap: var(--space-3);
   }
 }
+
+.organization {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.logo {
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  object-fit: contain;
+}

@@ -7,7 +7,7 @@ Os componentes consomem objetos TypeScript para conteúdo editorial e JSON para 
 | Conteúdo | Arquivos |
 | --- | --- |
 | Início e chamada de contato | `pages/home/{idioma}.ts` |
-| Sobre, experiência e informações atuais | `pages/about/{idioma}.ts` |
+| Sobre, experiência, formação, logos e informações atuais | `pages/about/{idioma}.ts` |
 | Introduções das páginas de projetos e textos | `pages/collections/{idioma}.ts` |
 | Títulos, descrições, atuação e arquivo de projetos | `projects/{idioma}.ts` |
 | Títulos e descrições dos artigos | `writing/{idioma}.ts` |
@@ -16,7 +16,11 @@ Os componentes consomem objetos TypeScript para conteúdo editorial e JSON para 
 
 Cada arquivo de idioma contém um objeto com o mesmo contrato. Os tipos ficam no `types.ts` da respectiva pasta (para as introduções, em `pages/types.ts`). `LocalizedContent<T>` exige que os três idiomas estejam registrados nos índices. Os arquivos JSON também têm sua estrutura validada por TypeScript em `i18n/messages.ts`.
 
-Os arquivos editoriais `es-ES.ts` começam com uma cópia provisória do inglês e um `TODO` para substituição. São objetos independentes: editar inglês não altera espanhol. Os textos compartilhados da interface em espanhol já têm uma base traduzida.
+O conteúdo está preenchido em português, inglês e espanhol a partir de `references/context/`. Cada idioma mantém um objeto independente. As imagens originais ficam em `public/`; os caminhos compartilhados dos projetos estão em `projects/metadata.ts`, e os textos alternativos estão nos arquivos de idioma. A aba de formação e os logos usam as entradas de `pages/about/{idioma}.ts`.
+
+Os projetos acadêmicos preservam a distinção entre escopo planejado e entrega documentada. O status `draft` dos projetos indica que o estudo de caso completo ainda não foi publicado, não o estágio de implementação do sistema. Artigos continuam como pautas, pois não foram fornecidos textos completos. O arquivo de projetos extras está vazio até haver conteúdo real.
+
+`public/rafael-santos-curriculo.pdf` é uma versão em português preparada a partir do currículo fornecido, com layout próprio; o PDF de LinkedIn permanece como referência interna. O Cozinha.AI inclui imagem e link para o repositório de backend fornecido na descrição. A capa do Leaf.ON usa `public/leafOn.png`; o CMS da SMUL ainda não possui imagem. A experiência na TransUnião começa em novembro de 2023, conforme confirmação do autor.
 
 ## Como consumir
 

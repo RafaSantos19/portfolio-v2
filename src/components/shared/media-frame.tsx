@@ -1,14 +1,15 @@
 import Image from "next/image";
+import type { ContentImage } from "@/content/types";
 import styles from "./media-frame.module.css";
 
 export function MediaFrame({ label, image, portrait = false, badge }: {
   label: string;
-  image?: { src: string; alt: string } | null;
+  image?: ContentImage | null;
   portrait?: boolean;
   badge?: string;
 }) {
   return (
-    <div className={`${styles.frame} ${portrait ? styles.portrait : ""}`}>
+    <div className={`${styles.frame} ${portrait ? styles.portrait : ""} ${image?.fit === "contain" ? styles.contain : ""}`}>
       {image ? <Image src={image.src} alt={image.alt} fill sizes={portrait ? "(max-width: 800px) 85vw, 35vw" : "(max-width: 800px) 100vw, 75vw"} /> : (
         <div className={styles.placeholder}><span>{label}</span></div>
       )}

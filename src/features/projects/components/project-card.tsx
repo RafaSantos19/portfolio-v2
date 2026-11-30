@@ -14,7 +14,7 @@ export function ProjectCard({ project, locale, featured = false }: { project: Pr
           <p className={styles.category}>{messages.projectCategories[project.category]}</p>
           <h3>{project.status === "published" ? <Link href={project.href}>{project.title}</Link> : project.title}</h3>
         </div>
-        <span className={styles.status}>{project.status === "published" ? messages.ui.caseStudy : messages.ui.preview}</span>
+        <span className={styles.status}>{project.status === "published" ? messages.ui.caseStudy : messages.ui.projectDraft}</span>
       </div>
       <MediaFrame label={messages.ui.projectImagePending} image={project.image} badge={project.stack.slice(0, 2).join(" · ")} />
       <div className={styles.details}>
@@ -24,6 +24,7 @@ export function ProjectCard({ project, locale, featured = false }: { project: Pr
           <div><dt>{messages.ui.context}</dt><dd>{messages.projectCategories[project.category]}</dd></div>
           <div><dt>{messages.ui.stackLabel}</dt><dd>{project.stack.join(" · ")}</dd></div>
         </dl>
+        {project.repositoryHref && <a className={styles.repositoryLink} href={project.repositoryHref}>{messages.ui.sourceCode}</a>}
       </div>
     </article>
   );

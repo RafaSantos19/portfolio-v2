@@ -1,29 +1,56 @@
 import type { HomeContent } from "./types";
 
-export const home: HomeContent = {
-  introduction: "Hey, I'm Rafael.",
-  headline: "I build web products",
-  headlineMuted: "and internal systems.",
-  summary: "Full Stack Developer working across requirements, architecture and implementation.",
-  processTitle: "How I work",
-  processDescription: "From problem to production, with clarity at every step.",
-  process: [
-    { title: "Requirements", detail: "scope · constraints" },
-    { title: "Architecture", detail: "data · boundaries" },
-    { title: "Backend", detail: "APIs · services" },
-    { title: "Frontend", detail: "UI · components" },
-    { title: "Delivery", detail: "deploy · handoff" },
+export const home = {
+  "introduction": "Hi, I'm Rafael.",
+  "headline": "I develop web applications",
+  "headlineMuted": "and internal systems.",
+  "summary": "Full Stack Developer with a backend focus. I work with TypeScript, Node.js, NestJS and React, from requirements gathering to implementation.",
+  "processTitle": "How I work",
+  "processDescription": "Understand the process, structure the solution and build with clarity.",
+  "process": [
+    {
+      "title": "Requirements",
+      "detail": "context · business rules"
+    },
+    {
+      "title": "Architecture",
+      "detail": "APIs · data models"
+    },
+    {
+      "title": "Backend",
+      "detail": "services · integrations"
+    },
+    {
+      "title": "Frontend",
+      "detail": "interfaces · components"
+    },
+    {
+      "title": "Evolution",
+      "detail": "maintenance · automation"
+    }
   ],
-  workTitle: "Selected work",
-  capabilitiesTitle: "What I can help with",
-  capabilities: [
-    { title: "Web applications", description: "Digital products built around real requirements." },
-    { title: "Internal tools & systems", description: "Systems that support teams, processes and operations." },
-    { title: "Frontend & design systems", description: "Consistent interfaces and component architecture." },
-    { title: "Integrations & automation", description: "Connecting services and reducing manual work." },
+  "workTitle": "Selected projects",
+  "capabilitiesTitle": "Where I can contribute",
+  "capabilities": [
+    {
+      "title": "APIs and backend",
+      "description": "REST API development, authentication, access control and data persistence."
+    },
+    {
+      "title": "Internal systems and CMS",
+      "description": "Solutions for administrative processes and content management with Node.js, NestJS and Payload CMS."
+    },
+    {
+      "title": "Interfaces and components",
+      "description": "Applications with React and Next.js and component libraries documented with Storybook."
+    },
+    {
+      "title": "Integrations and automation",
+      "description": "External API integrations, automated reports, email delivery and workflows with n8n."
+    }
   ],
-  writingTitle: "Recent writing",
-  contactTitle: "Have a problem",
-  contactTitleMuted: "worth solving?",
-  contactDescription: "Open to selected projects, collaborations and interesting technical challenges.",
-};
+  "writingTitle": "Planned articles",
+  "contactTitle": "Let's build",
+  "contactTitleMuted": "the next solution.",
+  "contactDescription": "Get in touch to discuss backend and Full Stack development opportunities, projects and collaboration."
+} satisfies HomeContent;

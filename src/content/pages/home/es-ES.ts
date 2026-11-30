@@ -1,30 +1,56 @@
-// TODO: substituir os textos provisórios em inglês pelo conteúdo em espanhol.
 import type { HomeContent } from "./types";
 
-export const home: HomeContent = {
-  introduction: "Hey, I'm Rafael.",
-  headline: "I build web products",
-  headlineMuted: "and internal systems.",
-  summary: "Full Stack Developer working across requirements, architecture and implementation.",
-  processTitle: "How I work",
-  processDescription: "From problem to production, with clarity at every step.",
-  process: [
-    { title: "Requirements", detail: "scope · constraints" },
-    { title: "Architecture", detail: "data · boundaries" },
-    { title: "Backend", detail: "APIs · services" },
-    { title: "Frontend", detail: "UI · components" },
-    { title: "Delivery", detail: "deploy · handoff" },
+export const home = {
+  "introduction": "Hola, soy Rafael.",
+  "headline": "Desarrollo aplicaciones web",
+  "headlineMuted": "y sistemas internos.",
+  "summary": "Desarrollador Full Stack con enfoque en backend. Trabajo con TypeScript, Node.js, NestJS y React, desde el análisis de requisitos hasta la implementación.",
+  "processTitle": "Cómo trabajo",
+  "processDescription": "Entender el proceso, organizar la solución y construir con claridad.",
+  "process": [
+    {
+      "title": "Requisitos",
+      "detail": "contexto · reglas de negocio"
+    },
+    {
+      "title": "Arquitectura",
+      "detail": "APIs · modelos de datos"
+    },
+    {
+      "title": "Backend",
+      "detail": "servicios · integraciones"
+    },
+    {
+      "title": "Frontend",
+      "detail": "interfaces · componentes"
+    },
+    {
+      "title": "Evolución",
+      "detail": "mantenimiento · automatización"
+    }
   ],
-  workTitle: "Selected work",
-  capabilitiesTitle: "What I can help with",
-  capabilities: [
-    { title: "Web applications", description: "Digital products built around real requirements." },
-    { title: "Internal tools & systems", description: "Systems that support teams, processes and operations." },
-    { title: "Frontend & design systems", description: "Consistent interfaces and component architecture." },
-    { title: "Integrations & automation", description: "Connecting services and reducing manual work." },
+  "workTitle": "Proyectos seleccionados",
+  "capabilitiesTitle": "Dónde puedo contribuir",
+  "capabilities": [
+    {
+      "title": "APIs y backend",
+      "description": "Desarrollo de APIs REST, autenticación, control de acceso y persistencia de datos."
+    },
+    {
+      "title": "Sistemas internos y CMS",
+      "description": "Soluciones para procesos administrativos y gestión de contenido con Node.js, NestJS y Payload CMS."
+    },
+    {
+      "title": "Interfaces y componentes",
+      "description": "Aplicaciones con React y Next.js y bibliotecas de componentes documentadas con Storybook."
+    },
+    {
+      "title": "Integraciones y automatización",
+      "description": "Integración con APIs externas, automatización de informes, envío de correos y flujos con n8n."
+    }
   ],
-  writingTitle: "Recent writing",
-  contactTitle: "Have a problem",
-  contactTitleMuted: "worth solving?",
-  contactDescription: "Open to selected projects, collaborations and interesting technical challenges.",
-};
+  "writingTitle": "Artículos en preparación",
+  "contactTitle": "Construyamos",
+  "contactTitleMuted": "la próxima solución.",
+  "contactDescription": "Contacta conmigo para conversar sobre oportunidades de desarrollo backend y Full Stack, proyectos y colaboración."
+} satisfies HomeContent;

@@ -29,7 +29,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className={styles.work} aria-labelledby="work-title">
         <PageContainer>
           <SectionHeading title={content.workTitle} id="work-title" link={{ href: localePath(locale, "/work"), label: messages.ui.viewAll }} />
-          {projects.some((project) => project.status === "draft") && <PreviewNotice>{messages.ui.previewNotice}</PreviewNotice>}
+          {projects.some((project) => project.status === "draft") && <PreviewNotice>{messages.ui.projectPreviewNotice}</PreviewNotice>}
           <ProjectGrid projects={projects} locale={locale} />
         </PageContainer>
       </section>

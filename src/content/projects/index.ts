@@ -10,7 +10,18 @@ import { translations as es, archive as esArchive } from "./es-ES";
 const translations = { pt, en, es } satisfies LocalizedContent<ProjectTranslations>;
 
 export function getProjects(locale: Locale): Project[] {
-  return metadata.map((item) => ({ ...item, ...translations[locale][item.id], stack: [...item.stack], status: "draft" }));
+  return metadata.map(({ imageSrc, imageFit, ...item }) => {
+    const text = translations[locale][item.id];
+    return {
+      ...item,
+      title: text.title,
+      description: text.description,
+      role: text.role,
+      stack: [...item.stack],
+      status: "draft",
+      image: imageSrc ? { src: imageSrc, alt: text.imageAlt, fit: imageFit } : undefined,
+    };
+  });
 }
 
 const archive = { pt: ptArchive, en: enArchive, es: esArchive } satisfies LocalizedContent<ProjectArchiveEntry[]>;

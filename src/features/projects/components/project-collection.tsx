@@ -16,7 +16,7 @@ export function ProjectCollection({ projects, locale }: { projects: Project[]; l
   const filtered = projects.filter((project) => selected === "all" || project.category === selected);
   const options = [
     { id: "all", label: messages.ui.all, count: projects.length },
-    ...projectCategories.map((id) => ({ id, label: messages.projectCategories[id], count: projects.filter((project) => project.category === id).length })),
+    ...projectCategories.filter((id) => projects.some((project) => project.category === id)).map((id) => ({ id, label: messages.projectCategories[id], count: projects.filter((project) => project.category === id).length })),
   ];
   return (
     <>
@@ -25,7 +25,7 @@ export function ProjectCollection({ projects, locale }: { projects: Project[]; l
       </PageContainer>
       <section className={styles.band} aria-label={messages.navigation.work}>
         <PageContainer>
-          {projects.some((project) => project.status === "draft") && <PreviewNotice>{messages.ui.previewNotice}</PreviewNotice>}
+          {projects.some((project) => project.status === "draft") && <PreviewNotice>{messages.ui.projectPreviewNotice}</PreviewNotice>}
           <p className={styles.srOnly} role="status">{filtered.length} {messages.ui.resultCount}</p>
           <div id="project-results">
             {filtered.length ? <ProjectGrid projects={filtered} locale={locale} /> : <p>{messages.ui.noResults}</p>}

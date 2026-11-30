@@ -1,29 +1,98 @@
 import type { AboutContent } from "./types";
 
 export const about = {
-  eyebrow: "About", title: "I care about the product,", titleMuted: "from problem to delivery.",
-  paragraphs: [
-    "I'm Rafael Santos, a Full Stack Developer based in São Paulo. My path spans support, infrastructure, automation and web systems development.",
-    "I connect requirements, architecture and implementation. Understanding the process and the people who will use a system is part of building a useful solution.",
+  "eyebrow": "About",
+  "title": "From technical support",
+  "titleMuted": "to building web systems.",
+  "paragraphs": [
+    "I'm Rafael Ferreira dos Santos, a Full Stack Developer based in São Paulo with a backend focus. My experience in technical support and infrastructure shapes how I approach operations, security and system maintenance.",
+    "At São Paulo's Municipal Department of Urban Planning and Licensing, I develop internal systems: automated reports and emails in SISAR, a reusable CMS foundation with Payload and Next.js, the new intranet and a component library.",
+    "I study Multiplatform Software Development at Fatec Zona Leste, with graduation expected in December 2026. Through academic projects, I have explored collaborative web applications, digital services and software integration with IoT devices."
   ],
-  principlesTitle: "How I work",
-  principles: [
-    { title: "Start from the problem", description: "Map the process, context and constraints before choosing the stack." },
-    { title: "Keep systems legible", description: "Clear architecture, meaningful names and well-defined responsibilities." },
-    { title: "Ship, then refine", description: "Deliver working increments and improve with real use." },
+  "principlesTitle": "How I work",
+  "principles": [
+    {
+      "title": "Understand before implementing",
+      "description": "Map requirements, business rules and the work of the people who will use the system."
+    },
+    {
+      "title": "Structure for maintenance",
+      "description": "Separate responsibilities, model data and create APIs and components that can evolve."
+    },
+    {
+      "title": "Connect development and operations",
+      "description": "Apply experience in support, Linux and automation to think beyond implementation."
+    }
   ],
-  experienceTitle: "Experience", workLabel: "Work", educationLabel: "Education",
-  educationEmpty: "Education details will be added after review.",
-  experienceNote: "Experience details are under review. Descriptions and dates will be updated.",
-  experience: [
-    { id: "pmsp", period: "2026 — Present", organization: "PMSP", role: "Full Stack Developer Intern", description: "Responsibilities, projects and contributions are being prepared." },
-    { id: "transuniao", period: "2024 — 2025", organization: "TransUnião", role: "IT Assistant", description: "Details about the technology and support role are being prepared." },
+  "experienceTitle": "My background",
+  "workLabel": "Work",
+  "educationLabel": "Education",
+  "educationEmpty": "No education entries yet.",
+  "experience": [
+    {
+      "id": "smul",
+      "period": "May 2026 — Present",
+      "organization": "Municipal Department of Urban Planning and Licensing · São Paulo",
+      "role": "Full Stack Developer Intern",
+      "description": "Internal systems development with TypeScript, Node.js and NestJS. Reports and emails in SISAR; lead developer of the CMS foundation with Payload and Next.js; contributions to the intranet and the React and Storybook component library.",
+      "logo": {
+        "src": "/smulsp_logo.jpeg",
+        "alt": ""
+      }
+    },
+    {
+      "id": "transuniao",
+      "period": "Nov 2023 — Oct 2025",
+      "organization": "TransUnião Transportes S/A",
+      "role": "IT Assistant",
+      "description": "On-site and remote L1/L2 support, Windows and Linux environments, networks, digital certificates and corporate email. Asset inventory with OCS Inventory and a pilot automation project with n8n and external APIs on Linux.",
+      "logo": {
+        "src": "/trs-logo.jpg",
+        "alt": ""
+      }
+    }
   ],
-  nowTitle: "Right now",
-  now: [
-    { label: "Based in", value: "São Paulo, Brazil" },
-    { label: "Building", value: "Portfolio V2" },
-    { label: "Interests", value: "Software architecture, web systems and product" },
-    { label: "Open to", value: "Selected freelance projects" },
+  "education": [
+    {
+      "id": "fatec",
+      "period": "Aug 2023 — Dec 2026 (expected)",
+      "organization": "Fatec Zona Leste",
+      "role": "Technology Degree in Multiplatform Software Development",
+      "description": "Undergraduate technology program with interdisciplinary projects in web development, multiplatform applications and IoT integration.",
+      "logo": {
+        "src": "/fatec-zl.png",
+        "alt": ""
+      }
+    },
+    {
+      "id": "etec",
+      "period": "Feb 2020 — Dec 2022",
+      "organization": "ETEC de Itaquaquecetuba",
+      "role": "Technical Diploma in Systems Analysis and Development",
+      "description": "Technical program completed in December 2022."
+    }
   ],
+  "nowTitle": "Right now",
+  "now": [
+    {
+      "label": "Based in",
+      "value": "São Paulo, Brazil"
+    },
+    {
+      "label": "Working on",
+      "value": "Full Stack development at SMUL"
+    },
+    {
+      "label": "Studying",
+      "value": "Multiplatform Software Development · Fatec Zona Leste"
+    },
+    {
+      "label": "Interests",
+      "value": "Backend, software architecture and automation"
+    },
+    {
+      "label": "Languages",
+      "value": "Portuguese · Intermediate English (B1)"
+    }
+  ]
 } satisfies AboutContent;

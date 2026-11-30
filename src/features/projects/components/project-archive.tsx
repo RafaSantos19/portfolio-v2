@@ -7,6 +7,7 @@ import styles from "./projects.module.css";
 
 export function ProjectArchive({ entries, locale }: { entries: ProjectArchiveEntry[]; locale: Locale }) {
   const messages = getMessages(locale);
+  if (!entries.length) return null;
   return (
     <PageContainer className={styles.archive}>
       <section aria-labelledby="archive-title">

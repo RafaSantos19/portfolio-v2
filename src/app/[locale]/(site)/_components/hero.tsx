@@ -29,7 +29,7 @@ export function Hero({ content, locale }: { content: HomeContent; locale: Locale
         </div>
         <div className={styles.portrait}>
           <MediaFrame portrait label={messages.ui.portraitPending} image={siteConfig.portrait} badge="</> full stack" />
-          <p className={styles.caption}>23.55°S 46.63°W · São Paulo</p>
+          <p className={styles.caption}>23°30&apos;13&quot; S, 46°23&apos;11&quot; W · São Paulo</p>
         </div>
       </section>
     </PageContainer>

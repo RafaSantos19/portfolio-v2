@@ -1,9 +1,12 @@
 import en from "./messages/en-US.json";
 import pt from "./messages/pt-BR.json";
+import es from "./messages/es-ES.json";
 import type { Locale } from "./config";
 
-const messages = { pt, en } satisfies Record<Locale, typeof en>;
+export type Messages = typeof en;
 
-export function getMessages(locale: Locale) {
+const messages = { pt, en, es } satisfies Record<Locale, Messages>;
+
+export function getMessages(locale: Locale): Messages {
   return messages[locale];
 }

@@ -4,3 +4,5 @@ export type PageIntroContent = {
   titleMuted: string;
   description: string;
 };
+
+export type CollectionContent = Record<"work" | "writing", PageIntroContent>;

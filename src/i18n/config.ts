@@ -9,3 +9,9 @@ export function isLocale(value: string): value is Locale {
 export function localePath(locale: Locale, path = "") {
   return `/${locale}${path}`;
 }
+
+export const localeInfo = {
+  pt: { languageTag: "pt-BR", name: "Português" },
+  en: { languageTag: "en-US", name: "English" },
+  es: { languageTag: "es-ES", name: "Español" },
+} satisfies Record<Locale, { languageTag: string; name: string }>;

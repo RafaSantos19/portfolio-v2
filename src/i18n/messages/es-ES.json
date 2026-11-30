@@ -1,0 +1,58 @@
+{
+  "navigation": {
+    "home": "Inicio",
+    "work": "Proyectos",
+    "about": "Sobre mí",
+    "writing": "Artículos"
+  },
+  "ui": {
+    "mainNavigation": "Navegación principal",
+    "skipToContent": "Saltar al contenido",
+    "switchLanguage": "Cambiar a portugués",
+    "switchTheme": "Cambiar tema",
+    "seeWork": "Ver proyectos",
+    "viewAll": "Ver todos",
+    "contact": "Hablemos",
+    "switchPalette": "Elegir paleta",
+    "darkTheme": "Oscuro",
+    "lightTheme": "Claro",
+    "resume": "Currículum",
+    "portraitPending": "Retrato en preparación",
+    "projectImagePending": "Imagen del proyecto en preparación",
+    "preview": "En preparación",
+    "previewNotice": "Esta es una vista previa del portafolio. Los proyectos y artículos todavía están en preparación.",
+    "contactPending": "Los canales de contacto estarán disponibles pronto.",
+    "available": "Disponible para proyectos freelance seleccionados",
+    "location": "São Paulo, Brasil",
+    "socialNavigation": "Redes y contacto",
+    "stack": "Tecnologías",
+    "all": "Todos",
+    "filterProjects": "Filtrar proyectos por contexto",
+    "filterArticles": "Filtrar artículos por tema",
+    "noResults": "No hay elementos en esta categoría.",
+    "resultCount": "elementos encontrados",
+    "archive": "Archivo",
+    "archiveDescription": "Experimentos pequeños · vista previa",
+    "role": "Rol",
+    "context": "Contexto",
+    "stackLabel": "Stack",
+    "caseStudy": "Ver caso de estudio",
+    "drafts": "En preparación",
+    "minutesRead": "min de lectura"
+  },
+  "projectCategories": {
+    "professional": "Profesional",
+    "personal": "Personal",
+    "freelance": "Freelance"
+  },
+  "articleCategories": {
+    "architecture": "Arquitectura",
+    "engineering": "Ingeniería",
+    "product": "Producto"
+  },
+  "palettes": {
+    "classic": "Clásica",
+    "editorial": "Editorial+",
+    "unix": "Unix-like"
+  }
+}

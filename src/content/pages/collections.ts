@@ -1,15 +1,12 @@
 import type { Locale } from "@/i18n/config";
-import type { PageIntroContent } from "./types";
+import type { LocalizedContent } from "@/content/types";
+import type { CollectionContent } from "./types";
+import { collections as pt } from "./collections/pt-BR";
+import { collections as en } from "./collections/en-US";
+import { collections as es } from "./collections/es-ES";
 
-const content = {
-  pt: {
-    work: { eyebrow: "Projetos", title: "Estudos de caso,", titleMuted: "além das telas.", description: "Produtos e sistemas internos, com espaço para o problema, as decisões e o resultado." },
-    writing: { eyebrow: "Textos", title: "Notas sobre construir software,", titleMuted: "em público.", description: "Arquitetura, engenharia e produto a partir de problemas e decisões de projetos." },
-  },
-  en: {
-    work: { eyebrow: "Work", title: "Case studies,", titleMuted: "beyond screenshots.", description: "Products and internal systems, with room for the problem, the decisions and the result." },
-    writing: { eyebrow: "Writing", title: "Notes on building software,", titleMuted: "in public.", description: "Architecture, engineering and product through project problems and decisions." },
-  },
-} satisfies Record<Locale, Record<"work" | "writing", PageIntroContent>>;
+const content = { pt, en, es } satisfies LocalizedContent<CollectionContent>;
 
-export function getCollectionContent(locale: Locale, section: "work" | "writing") { return content[locale][section]; }
+export function getCollectionContent(locale: Locale, section: keyof CollectionContent) {
+  return content[locale][section];
+}

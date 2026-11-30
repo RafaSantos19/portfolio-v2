@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Locale } from "@/i18n/config";
+import { localeInfo, type Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import type { Article } from "../types";
 import styles from "./writing.module.css";
@@ -18,7 +18,7 @@ export function ArticleList({ articles, locale }: { articles: Article[]; locale:
             </div>
             <div className={styles.date}>
               {article.status === "published" ? <>
-                <time dateTime={article.publishedAt}>{new Intl.DateTimeFormat(locale === "pt" ? "pt-BR" : "en-US", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(article.publishedAt))}</time>
+                <time dateTime={article.publishedAt}>{new Intl.DateTimeFormat(localeInfo[locale].languageTag, { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(article.publishedAt))}</time>
                 <span>{article.readingMinutes} {messages.ui.minutesRead}</span>
               </> : <span>{messages.ui.preview}</span>}
             </div>

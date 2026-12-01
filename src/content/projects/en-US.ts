@@ -2,8 +2,8 @@ import type { ProjectTranslations } from "./types";
 
 export const translations = {
   "smul-cms": {
-    "title": "Reusable CMS · SMUL",
-    "description": "A CMS foundation with Payload and Next.js, enabling internal departments to manage pages, content, users and permissions independently. I was the lead developer of the solution at São Paulo's Municipal Department of Urban Planning and Licensing.",
+    "title": "Institutional CMS · SMUL",
+    "description": "A reusable editorial platform with Next.js and Payload CMS: block-based pages, live preview, permissions, audit logs and controlled themes. I was the lead developer of the foundation at SMUL.",
     "role": "Full Stack development · internship",
     "imageAlt": ""
   },
@@ -36,6 +36,12 @@ export const translations = {
     "description": "A beauty-service booking system designed to centralize appointments, clients and payments. A 2023 academic project by five developers, covering requirements, business rules and customer and administration workflows.",
     "role": "Team requirements and documentation",
     "imageAlt": "Tailine Oliveira Sobrancelhas e Estética studio logo"
+  },
+  "meu-imovel-regular": {
+    "title": "Meu Imóvel Regular",
+    "description": "Migrating an institutional portal from WordPress/Live Composer to the Next.js and Payload CMS platform. Page, media and document conversion with repeatable imports, overwrite protection and link validation.",
+    "role": "Content migration and Full Stack development",
+    "imageAlt": ""
   }
 } satisfies ProjectTranslations;
 

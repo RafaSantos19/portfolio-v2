@@ -11,8 +11,6 @@ import { ArticleList } from "@/features/writing/components/article-list";
 import { isLocale, localePath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { Hero } from "./_components/hero";
-import { ProcessSignature } from "./_components/process-signature";
-import { Capabilities } from "./_components/capabilities";
 import styles from "./_components/home-sections.module.css";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -22,13 +20,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const messages = getMessages(locale);
   const projects = getProjects(locale)
     .sort((first, second) => Number(second.category === "professional") - Number(first.category === "professional"))
-    .slice(0, 3)
+    .slice(0, 4)
     .map((project) => ({ ...project, featured: project.category === "professional" }));
-  const articles = getArticles(locale).slice(0, 2);
+  const articles = getArticles(locale).filter((article) => article.status === "published").slice(0, 2);
   return (
     <>
       <Hero content={content} locale={locale} />
-      <ProcessSignature title={content.processTitle} description={content.processDescription} steps={content.process} />
       <section className={styles.work} aria-labelledby="work-title">
         <PageContainer>
           <SectionHeading title={content.workTitle} id="work-title" link={{ href: localePath(locale, "/work"), label: messages.ui.viewAll }} />
@@ -37,13 +34,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </PageContainer>
       </section>
       <ExperienceSection locale={locale} />
-      <Capabilities title={content.capabilitiesTitle} items={content.capabilities} stackLabel={messages.ui.stack} />
-      <PageContainer className={styles.section}>
+      {articles.length > 0 && <PageContainer className={styles.section}>
         <section aria-labelledby="writing-title">
           <SectionHeading title={content.writingTitle} id="writing-title" link={{ href: localePath(locale, "/writing"), label: messages.ui.viewAll }} />
           <ArticleList articles={articles} locale={locale} />
         </section>
-      </PageContainer>
+      </PageContainer>}
     </>
   );
 }

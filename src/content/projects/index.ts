@@ -1,4 +1,4 @@
-import type { Locale } from "@/i18n/config";
+import { localePath, type Locale } from "@/i18n/config";
 import type { LocalizedContent } from "@/content/types";
 import type { Project, ProjectArchiveEntry } from "@/features/projects/types";
 import type { ProjectTranslations } from "./types";
@@ -18,7 +18,8 @@ export function getProjects(locale: Locale): Project[] {
       description: text.description,
       role: text.role,
       stack: [...item.stack],
-      status: "draft",
+      status: "published",
+      href: localePath(locale, `/work/${item.id}`),
       image: imageSrc ? { src: imageSrc, alt: text.imageAlt, fit: imageFit } : undefined,
     };
   });

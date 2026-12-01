@@ -49,7 +49,7 @@ export const home = {
       "description": "Integração com APIs externas, automação de relatórios, envio de e-mails e fluxos com n8n."
     }
   ],
-  "writingTitle": "Pautas em preparação",
+  "writingTitle": "Textos recentes",
   "contactTitle": "Vamos construir",
   "contactTitleMuted": "a próxima solução?",
   "contactDescription": "Entre em contato para conversar sobre oportunidades em desenvolvimento backend e Full Stack, projetos e colaboração."

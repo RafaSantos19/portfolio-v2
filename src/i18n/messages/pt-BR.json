@@ -41,7 +41,8 @@
     "minutesRead": "min de leitura",
     "projectDraft": "Estudo de caso em preparação",
     "projectPreviewNotice": "Os resumos apresentam o contexto de cada projeto. Os estudos de caso completos ainda estão em preparação.",
-    "sourceCode": "Ver código no GitHub"
+    "sourceCode": "Ver código no GitHub",
+    "organization": "Instituição"
   },
   "projectCategories": {
     "professional": "Profissional",

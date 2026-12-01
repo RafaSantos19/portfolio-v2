@@ -2,6 +2,38 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-01 — separação do CMS institucional e Meu Imóvel Regular
+
+- Sete projetos com cards e páginas próprias nos três idiomas. O CMS mantém `/work/smul-cms` e a migração passa a `/work/meu-imovel-regular`, sempre sob o prefixo de idioma.
+- Conteúdo da plataforma permanece no CMS; diagnóstico do legado, importadores e resultados documentados ficam na migração. Links recíprocos explicitam o compartilhamento da base.
+- A home destaca os dois profissionais, mantendo Leaf.ON e Cozinha.AI em seguida. Mídias independentes continuam sem imagens cadastradas.
+- Validação: TypeScript, lint dos arquivos alterados e `git diff --check` aprovados.
+
+## 2026-12-01 — Meu Imóvel Regular no case profissional
+
+- Case `smul-cms` ampliado para conectar o CMS institucional à migração do portal Meu Imóvel Regular, nos três idiomas, preservando a rota existente.
+- Incluídos levantamento do WordPress/Live Composer, conversão de conteúdo e links, importação em duas passadas, simulação, checkpoints e proteção contra sobrescrita.
+- Evidências descritas como testes documentados em PostgreSQL temporário: dez rascunhos e 57 mídias no lote com Header/Footer. Revisão e publicação continuam pendentes.
+- Resumo e título compartilhados atualizados na home e coleção. Nenhum dump, arquivo interno ou mídia adicional foi publicado.
+- Validação: TypeScript, ESLint do conteúdo e `git diff --check` aprovados.
+
+## 2026-12-01 — enriquecimento do case CMS · SMUL
+
+- Resumo e case atualizados nos três idiomas a partir da documentação local do CMS: arquitetura, composição por blocos, preview, mídia, permissões, ciclo de vida, auditoria e design system.
+- Stack complementada com React e Lexical. A home mantém resumo curto; os detalhes ficam no case.
+- Escopo editorial separado das integrações de domínio ainda em preparação. Sem métricas de produção ou mídias inventadas.
+- Validação: ESLint do conteúdo de projetos, TypeScript e `git diff --check` aprovados.
+
+## 2026-12-01 — páginas de projeto e home mais direta
+
+- Seis cases em português, inglês e espanhol em `/[locale]/work/[slug]`, com metadados e 404 para slugs desconhecidos.
+- Conteúdo tipado por idioma separado da composição: mídia → stack e links → descrição → seções configuráveis.
+- Componentes de galeria, recursos e narrativa reutilizáveis. Galeria preparada para imagens, vídeos locais com legendas, controles e rolagem por toque. Sem reprodução automática; movimento reduzido respeitado.
+- Capas reais usadas como mídia inicial; apenas o Cozinha.AI possui links de repositórios fornecidos. Mídia e links ausentes são omitidos.
+- Cards levam aos cases. A home mantém destaque profissional da SMUL, seguida de Leaf.ON e Cozinha.AI; processo e capacidades saíram da home. Os componentes e seus dados continuam disponíveis para reutilização. Artigos só aparecem na home quando publicados.
+- Validado: build com 18 cases e 33 páginas geradas ao todo, TypeScript, ESLint de `src`, checagem dos HTMLs gerados (idiomas, títulos, retorno, seções e links) e ordem dos cards da home.
+- Limite: não houve validação visual em navegador nem teste interativo de carrossel/vídeo. As mídias fornecidas são capas únicas; controles múltiplos aparecem quando mais itens são cadastrados.
+
 ## 2026-11-21 — v0.1: transposição das quatro páginas do wireframe
 
 ### Resultado

@@ -2,8 +2,8 @@ import type { ProjectTranslations } from "./types";
 
 export const translations = {
   "smul-cms": {
-    "title": "CMS reutilizável · SMUL",
-    "description": "Base de CMS com Payload e Next.js para dar autonomia às áreas internas na gestão de páginas, conteúdos, usuários e permissões. Atuei como principal desenvolvedor da solução na Secretaria Municipal de Urbanismo e Licenciamento.",
+    "title": "CMS institucional · SMUL",
+    "description": "Plataforma editorial reutilizável com Next.js e Payload CMS: páginas por blocos, preview em tempo real, permissões, auditoria e temas controlados. Atuei como principal desenvolvedor da base na SMUL.",
     "role": "Desenvolvimento Full Stack · estágio",
     "imageAlt": ""
   },
@@ -36,6 +36,12 @@ export const translations = {
     "description": "Sistema de agendamento de serviços estéticos, planejado para centralizar horários, clientes e pagamentos. Projeto acadêmico de 2023, em equipe de cinco desenvolvedores, com requisitos, regras de negócio e fluxos para clientes e administração.",
     "role": "Requisitos e documentação em equipe",
     "imageAlt": "Logo do estúdio Tailine Oliveira Sobrancelhas e Estética"
+  },
+  "meu-imovel-regular": {
+    "title": "Meu Imóvel Regular",
+    "description": "Migração do portal institucional de WordPress/Live Composer para a plataforma Next.js e Payload CMS. Conversão de páginas, mídias e documentos, com importadores reexecutáveis, proteção contra sobrescrita e validação de links.",
+    "role": "Migração de conteúdo e desenvolvimento Full Stack",
+    "imageAlt": ""
   }
 } satisfies ProjectTranslations;
 

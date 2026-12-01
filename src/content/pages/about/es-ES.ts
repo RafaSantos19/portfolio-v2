@@ -66,7 +66,7 @@ export const about = {
   "education": [
     {
       "id": "fatec",
-      "period": "Ago 2023 — Dic 2026 (previsto)",
+      "period": "Ago 2023 — Dic 2026",
       "organization": "Fatec Zona Leste",
       "role": "Título de Tecnólogo en Desarrollo de Software Multiplataforma",
       "description": "Formación superior tecnológica con proyectos interdisciplinares de desarrollo web, aplicaciones multiplataforma e integración IoT.",

@@ -66,7 +66,7 @@ export const about = {
   "education": [
     {
       "id": "fatec",
-      "period": "Aug 2023 — Dec 2026 (expected)",
+      "period": "Aug 2023 — Dec 2026",
       "organization": "Fatec Zona Leste",
       "role": "Technology Degree in Multiplatform Software Development",
       "description": "Undergraduate technology program with interdisciplinary projects in web development, multiplatform applications and IoT integration.",

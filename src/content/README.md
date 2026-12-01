@@ -18,7 +18,7 @@ Cada arquivo de idioma contém um objeto com o mesmo contrato. Os tipos ficam no
 
 O conteúdo está preenchido em português, inglês e espanhol a partir de `references/context/`. Cada idioma mantém um objeto independente. As imagens originais ficam em `public/`; os caminhos compartilhados dos projetos estão em `projects/metadata.ts`, e os textos alternativos estão nos arquivos de idioma. A aba de formação e os logos usam as entradas de `pages/about/{idioma}.ts`.
 
-Os projetos acadêmicos preservam a distinção entre escopo planejado e entrega documentada. O status `draft` dos projetos indica que o estudo de caso completo ainda não foi publicado, não o estágio de implementação do sistema. Artigos continuam como pautas, pois não foram fornecidos textos completos. O arquivo de projetos extras está vazio até haver conteúdo real.
+Os projetos acadêmicos preservam a distinção entre escopo planejado e entrega documentada. Os cases dos projetos têm rotas próprias; o status de publicação do case não representa o estágio de implementação do sistema. Artigos continuam como pautas, pois não foram fornecidos textos completos. O arquivo de projetos extras está vazio até haver conteúdo real.
 
 `public/rafael-santos-curriculo.pdf` é uma versão em português preparada a partir do currículo fornecido, com layout próprio; o PDF de LinkedIn permanece como referência interna. O Cozinha.AI inclui imagem e link para o repositório de backend fornecido na descrição. A capa do Leaf.ON usa `public/leafOn.png`; o CMS da SMUL ainda não possui imagem. A experiência na TransUnião começa em novembro de 2023, conforme confirmação do autor.
 
@@ -45,7 +45,7 @@ const messages = getMessages("es");
 <h1>{home.headline}</h1>;
 ```
 
-Para adicionar um projeto ou artigo, cadastre seu ID em `metadata.ts` e preencha o mesmo ID nos três arquivos de idioma. O TypeScript aponta traduções ausentes ou IDs desconhecidos. Os getters continuam retornando rascunhos; o modelo de publicação e as rotas de detalhe devem ser tratados quando o conteúdo real estiver pronto.
+Para adicionar um projeto ou artigo, cadastre seu ID em `metadata.ts` e preencha o mesmo ID nos três arquivos de idioma. O TypeScript aponta traduções ausentes ou IDs desconhecidos. Os projetos retornam links para as páginas de detalhe. Artigos continuam como rascunhos até a publicação dos textos completos. Consulte `projects/README.md` para editar seções, links e mídia dos cases.
 
 Para criar novos campos, atualize o contrato e os três objetos. Para adicionar idiomas, registre-os em `src/config/site.ts`, descreva-os em `src/i18n/config.ts` e complete os dicionários e índices. O seletor apresenta os idiomas na ordem configurada, com bandeiras locais e indicação do idioma ativo, mantendo a página atual ao trocar. As bandeiras são definidas em `src/i18n/config.ts` e ficam em `public/flags/`.
 

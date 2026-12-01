@@ -5,6 +5,8 @@
 > **Regra principal:** este arquivo deve ser atualizado conforme decisões importantes forem tomadas. Não duplicar informação desnecessária; registrar apenas o que ajuda a manter consistência de produto, design e implementação.
 
 
+> **Atualização em 2026-12-01:** os sete projetos possuem cases em `/[locale]/work/[slug]` nos três idiomas. A composição usa conteúdo TypeScript tipado, sem depender de MDX, e componentes separados para galeria, stack/links e narrativa. A galeria aceita imagens e vídeos; os arquivos atuais fornecem apenas capas. Artigos continuam como pautas, com rotas de detalhe pendentes. A home prioriza os dois projetos profissionais (CMS institucional e migração do Meu Imóvel Regular, com cases separados e links entre si), seguidos de Leaf.ON e Cozinha.AI, e apresenta menos seções. Consulte `src/content/projects/README.md` para manutenção dos cases.
+>
 > **Estado em 2026-11-21:** as quatro páginas de `Wireframe/` foram transpostas para Next.js em `/pt` e `/en`, com componentes reutilizáveis, filtros, experiência e aparência persistida. Projetos e textos continuam como prévias identificadas; o design ainda está em evolução.
 >
 > Consulte [Arquitetura](ARCHITECTURE.md), [Sistema de design](DESIGN_SYSTEM.md), [Histórico](CHANGELOG.md) e [Roadmap](ROADMAP.md) para o estado implementado e as pendências atuais. Os exemplos e planos abaixo representam a direção do projeto; não significam que MDX, páginas de detalhe ou publicação estejam prontos.

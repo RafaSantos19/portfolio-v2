@@ -4,7 +4,7 @@ export const siteConfig = {
   locales: ["pt", "en", "es"] as const,
   defaultLocale: "pt" as const,
   portrait: { src: "/foto-perfil.png", alt: "Rafael Santos" },
-  resume: "/rafael-santos-curriculo.pdf",
+  resume: "/RAFAEL_SANTOS-FULLSTACK.pdf",
   stack: ["TypeScript", "Node.js", "NestJS", "React", "Next.js", "PostgreSQL", "MongoDB", "Payload CMS", "Docker", "Storybook"],
   social: {
     github: "https://github.com/RafaSantos19",

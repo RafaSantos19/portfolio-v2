@@ -41,7 +41,8 @@
     "minutesRead": "min read",
     "projectDraft": "Case study in preparation",
     "projectPreviewNotice": "These summaries introduce each project. Full case studies are still in preparation.",
-    "sourceCode": "View code on GitHub"
+    "sourceCode": "View code on GitHub",
+    "organization": "Institution"
   },
   "projectCategories": {
     "professional": "Professional",

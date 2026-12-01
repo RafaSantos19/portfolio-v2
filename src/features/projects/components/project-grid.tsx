@@ -6,8 +6,8 @@ import styles from "./projects.module.css";
 export function ProjectGrid({ projects, locale }: { projects: Project[]; locale: Locale }) {
   return (
     <div className={styles.grid}>
-      {projects.map((project) => <div key={project.id} className={project.featured ? styles.wide : undefined}>
-        <ProjectCard project={project} locale={locale} featured={project.featured} />
+      {projects.map((project, index) => <div key={project.id} className={project.featured ? styles.wide : undefined}>
+        <ProjectCard project={project} locale={locale} featured={project.featured} imageLoading={index === 0 ? "eager" : "lazy"} />
       </div>)}
     </div>
   );

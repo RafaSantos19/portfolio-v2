@@ -6,6 +6,7 @@ export type ExperienceEntry = {
   organization: string;
   role: string;
   description: string;
+  highlights?: string[];
   logo?: ContentImage;
 };
 

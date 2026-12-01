@@ -47,6 +47,6 @@ const messages = getMessages("es");
 
 Para adicionar um projeto ou artigo, cadastre seu ID em `metadata.ts` e preencha o mesmo ID nos três arquivos de idioma. O TypeScript aponta traduções ausentes ou IDs desconhecidos. Os getters continuam retornando rascunhos; o modelo de publicação e as rotas de detalhe devem ser tratados quando o conteúdo real estiver pronto.
 
-Para criar novos campos, atualize o contrato e os três objetos. Para adicionar idiomas, registre-os em `src/config/site.ts`, descreva-os em `src/i18n/config.ts` e complete os dicionários e índices. O seletor percorre os idiomas na ordem configurada, mantendo a página atual.
+Para criar novos campos, atualize o contrato e os três objetos. Para adicionar idiomas, registre-os em `src/config/site.ts`, descreva-os em `src/i18n/config.ts` e complete os dicionários e índices. O seletor apresenta os idiomas na ordem configurada, com bandeiras locais e indicação do idioma ativo, mantendo a página atual ao trocar. As bandeiras são definidas em `src/i18n/config.ts` e ficam em `public/flags/`.
 
 Valide alterações com `npm run typecheck` e `npm run lint`.

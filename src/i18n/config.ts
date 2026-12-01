@@ -11,7 +11,7 @@ export function localePath(locale: Locale, path = "") {
 }
 
 export const localeInfo = {
-  pt: { languageTag: "pt-BR", name: "Português" },
-  en: { languageTag: "en-US", name: "English" },
-  es: { languageTag: "es-ES", name: "Español" },
-} satisfies Record<Locale, { languageTag: string; name: string }>;
+  pt: { languageTag: "pt-BR", name: "Português", flag: "/flags/br.svg" },
+  en: { languageTag: "en-US", name: "English", flag: "/flags/us.svg" },
+  es: { languageTag: "es-ES", name: "Español", flag: "/flags/es.svg" },
+} satisfies Record<Locale, { languageTag: string; name: string; flag: string }>;

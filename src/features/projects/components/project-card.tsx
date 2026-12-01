@@ -5,7 +5,7 @@ import { getMessages } from "@/i18n/messages";
 import type { Project } from "../types";
 import styles from "./projects.module.css";
 
-export function ProjectCard({ project, locale, featured = false }: { project: Project; locale: Locale; featured?: boolean }) {
+export function ProjectCard({ project, locale, featured = false, imageLoading = "lazy" }: { project: Project; locale: Locale; featured?: boolean; imageLoading?: "eager" | "lazy" }) {
   const messages = getMessages(locale);
   return (
     <article className={`${styles.card} ${featured ? styles.featured : ""}`}>
@@ -16,7 +16,7 @@ export function ProjectCard({ project, locale, featured = false }: { project: Pr
         </div>
         <span className={styles.status}>{project.status === "published" ? messages.ui.caseStudy : messages.ui.projectDraft}</span>
       </div>
-      <MediaFrame label={messages.ui.projectImagePending} image={project.image} badge={project.stack.slice(0, 2).join(" · ")} />
+      <MediaFrame label={messages.ui.projectImagePending} image={project.image} loading={imageLoading} badge={project.stack.slice(0, 2).join(" · ")} />
       <div className={styles.details}>
         <p className={styles.description}>{project.description}</p>
         <dl className={styles.metadata}>

@@ -20,7 +20,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
   const content = getHomeContent(locale);
   const messages = getMessages(locale);
-  const projects = getProjects(locale).slice(0, 3);
+  const projects = getProjects(locale)
+    .sort((first, second) => Number(second.category === "professional") - Number(first.category === "professional"))
+    .slice(0, 3)
+    .map((project) => ({ ...project, featured: project.category === "professional" }));
   const articles = getArticles(locale).slice(0, 2);
   return (
     <>

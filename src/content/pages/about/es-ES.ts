@@ -38,7 +38,13 @@ export const about = {
       "logo": {
         "src": "/smulsp_logo.jpeg",
         "alt": ""
-      }
+      },
+      "highlights": [
+        "Desarrollo y evolución de SISAR con Node.js y NestJS, con generación de informes y envío automatizado de correos.",
+        "Desarrollador principal de la base reutilizable de CMS con Payload y Next.js, con gestión de contenido, usuarios y permisos.",
+        "Participación en el análisis de requisitos y desarrollo de la nueva intranet de SMUL.",
+        "Participación en la biblioteca de componentes con React y Storybook y organización de entregas con GitHub Projects."
+      ]
     },
     {
       "id": "transuniao",
@@ -49,7 +55,12 @@ export const about = {
       "logo": {
         "src": "/trs-logo.jpg",
         "alt": ""
-      }
+      },
+      "highlights": [
+        "Soporte técnico N1/N2 presencial y remoto en entornos Windows y Linux, redes, certificados digitales y correo corporativo.",
+        "Gestión y actualización del inventario de activos de TI con OCS Inventory.",
+        "Planificación y ejecución de un proyecto piloto de automatización con n8n en Linux, integrando APIs REST externas."
+      ]
     }
   ],
   "education": [

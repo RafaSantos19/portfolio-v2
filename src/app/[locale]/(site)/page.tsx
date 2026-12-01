@@ -22,7 +22,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     .sort((first, second) => Number(second.category === "professional") - Number(first.category === "professional"))
     .slice(0, 4)
     .map((project) => ({ ...project, featured: project.category === "professional" }));
-  const articles = getArticles(locale).filter((article) => article.status === "published").slice(0, 2);
+  const articles = getArticles(locale).slice(0, 2);
   return (
     <>
       <Hero content={content} locale={locale} />

@@ -42,7 +42,9 @@
     "projectDraft": "Estudo de caso em preparação",
     "projectPreviewNotice": "Os resumos apresentam o contexto de cada projeto. Os estudos de caso completos ainda estão em preparação.",
     "sourceCode": "Ver código no GitHub",
-    "organization": "Instituição"
+    "organization": "Instituição",
+    "backToWriting": "Todos os textos",
+    "writingEmpty": "Ainda não há artigos publicados neste idioma."
   },
   "projectCategories": {
     "professional": "Profissional",

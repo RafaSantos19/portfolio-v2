@@ -28,13 +28,14 @@ Atualizado em **2026-11-21**. A migração estrutural das quatro páginas está 
 
 ## Conteúdo longo
 
-- [ ] Escolher processador de MDX com critérios de manutenção, segurança e compatibilidade com a versão instalada.
+- [x] Implementar Markdown comum com `react-markdown`, GFM e frontmatter YAML; MDX permanece fora do escopo atual.
 - [x] Implementar `/[locale]/work/[slug]` com conteúdo tipado nos três idiomas, mídia, stack, links e seções reutilizáveis.
-- [ ] Implementar `/[locale]/writing/[slug]`.
-- [ ] Definir esquema de metadados e validar slugs, datas e traduções.
+- [x] Implementar `/[locale]/writing/[slug]` com conteúdo `.md`, metadados validados e rascunhos privados.
+- [x] Definir metadados dos artigos e validar slugs, datas e disponibilidade por idioma.
 - [x] Implementar layout de case com galeria opcional, stack, links, descrição e seções editoriais configuráveis.
 - [ ] Complementar os cases com demonstrações, capturas reais e resultados quando disponíveis.
-- [ ] Publicar artigos revisados e calcular tempo de leitura a partir do texto final.
+- [x] Calcular tempo estimado de leitura a partir do corpo Markdown.
+- [ ] Publicar os primeiros artigos revisados.
 - [x] Estrutura de ordenação por data e agrupamento por ano para artigos publicados (sem artigos publicados nesta etapa).
 - [ ] Adicionar estados de conteúdo vazio e detalhe não encontrado conforme a publicação evoluir.
 

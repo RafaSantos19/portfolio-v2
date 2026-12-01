@@ -42,7 +42,9 @@
     "projectDraft": "Case study in preparation",
     "projectPreviewNotice": "These summaries introduce each project. Full case studies are still in preparation.",
     "sourceCode": "View code on GitHub",
-    "organization": "Institution"
+    "organization": "Institution",
+    "backToWriting": "All writing",
+    "writingEmpty": "No articles have been published in this language yet."
   },
   "projectCategories": {
     "professional": "Professional",

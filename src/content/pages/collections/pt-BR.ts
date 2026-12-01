@@ -11,6 +11,6 @@ export const collections = {
     "eyebrow": "Textos",
     "title": "Notas sobre backend,",
     "titleMuted": "sistemas e produto.",
-    "description": "Pautas em preparação sobre CMS, requisitos, componentes e decisões de arquitetura. Os artigos completos serão adicionados aqui."
+    "description": "Notas sobre backend, arquitetura e desenvolvimento de software, a partir de problemas e decisões de projetos."
   }
 } satisfies CollectionContent;

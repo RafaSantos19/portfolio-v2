@@ -2,6 +2,23 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-01 — primeiro artigo: CMS reutilizável
+
+- Artigo `reusable-cms` escrito em português, inglês e espanhol, a partir da documentação da base CMS da SMUL, e marcado como publicado para avaliação local.
+- Inclui explicação das camadas, composição por blocos, variantes, conteúdo global, autorização, ciclo de vida e evolução de schemas. Código apresentado como exemplo ilustrativo, com tabelas e links aos cases independentes.
+- Data editorial: 2026-12-01; tempo de leitura calculado em cinco minutos por idioma.
+- As outras pautas foram removidas pelo autor e não foram recriadas.
+
+## 2026-12-01 — artigos escritos em Markdown
+
+- Artigos em `src/content/writing/articles/{slug}/{idioma}.md`, com frontmatter YAML validado, tempo de leitura estimado e URL derivada da pasta.
+- As seis pautas foram migradas para dezoito rascunhos Markdown. Os catálogos TypeScript antigos foram substituídos pela descoberta de arquivos; nada foi publicado automaticamente.
+- Rota de leitura `/[locale]/writing/[slug]` com componentes separados para cabeçalho e corpo; Markdown/GFM com listas, tarefas, tabelas, links, imagens e blocos de código. HTML/JSX não é executado; URLs passam pelo filtro do renderizador.
+- Listagem e home consomem somente artigos publicados no idioma atual, em ordem de data. Rascunhos, slugs inválidos e traduções ausentes não são acessíveis pela rota de leitura.
+- Modelo pronto em `src/content/writing/templates/pt-BR.md` e guia de autoria atualizado.
+- Dependências: `react-markdown`, `remark-gfm`, `yaml`, `server-only`; `tsx` para os testes TypeScript.
+- Validação: testes de parser/repositório, lint e TypeScript; build com fixture publicada temporária confirmou renderização de Markdown, código, tabela e tarefas, metadados, apenas um H1 e filtragem de protocolo inseguro. A fixture foi removida e a compilação final mantém apenas os rascunhos. Não houve revisão visual em navegador.
+
 ## 2026-12-01 — separação do CMS institucional e Meu Imóvel Regular
 
 - Sete projetos com cards e páginas próprias nos três idiomas. O CMS mantém `/work/smul-cms` e a migração passa a `/work/meu-imovel-regular`, sempre sob o prefixo de idioma.

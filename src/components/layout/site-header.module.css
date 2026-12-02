@@ -20,6 +20,15 @@
   margin-top: var(--space-8);
 }
 
+.header:has(+ main #hero-title) {
+  animation: header-enter 480ms var(--motion-ease) both;
+}
+
+@keyframes header-enter {
+  from { opacity: 0; transform: translate3d(0, -12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
 .inner {
   max-width: 71rem;
   margin-inline: auto;
@@ -30,6 +39,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
+  transition: background-color var(--motion-normal), border-color var(--motion-normal);
 }
 
 .brand {
@@ -61,6 +71,7 @@
 }
 
 .nav a {
+  position: relative;
   padding: var(--space-2) var(--space-3);
   min-height: 2.75rem;
   display: inline-flex;
@@ -68,7 +79,23 @@
   border-radius: var(--radius-pill);
   font-size: var(--text-base);
   text-decoration: none;
-  transition: background var(--motion-fast), color var(--motion-fast);
+  transition: background-color var(--motion-normal), color var(--motion-normal);
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--space-3);
+  bottom: .4rem;
+  height: 1px;
+  background: var(--action);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-normal) var(--motion-ease);
+}
+
+.nav a:not([aria-current="page"]):is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
 }
 
 .nav a:hover {

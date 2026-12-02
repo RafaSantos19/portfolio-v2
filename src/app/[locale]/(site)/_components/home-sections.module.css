@@ -11,6 +11,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 400;
+  animation: hero-rise 560ms var(--motion-ease) 90ms both;
 }
 
 .hero h1 {
@@ -19,16 +20,63 @@
   font-weight: 600;
   line-height: .99;
   letter-spacing: -.05em;
+  text-wrap: balance;
 }
 
-.hero h1 span {
+.titleLine {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .1em;
+  margin-bottom: -.1em;
+}
+
+.titleLineInner {
+  display: block;
+  text-wrap: balance;
+  animation: title-reveal 620ms var(--motion-ease) both;
+}
+
+.titleLine:first-child .titleLineInner {
+  animation-delay: 180ms;
+}
+
+.titleLine:nth-child(2) .titleLineInner {
+  animation-delay: 290ms;
+}
+
+.headlineMuted {
   color: var(--text-secondary);
+}
+
+.headlineEmphasis {
+  color: var(--text-primary);
+  animation: emphasis-color 650ms var(--motion-ease) 300ms both;
+}
+
+.headlinePunctuation {
+  color: var(--text-accent);
+}
+
+@keyframes emphasis-color {
+  from { color: var(--text-secondary); }
+  to { color: var(--text-primary); }
+}
+
+@keyframes title-reveal {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .summary {
   max-width: 34rem;
   color: var(--text-secondary);
   font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  animation: hero-rise 560ms var(--motion-ease) 390ms both;
 }
 
 .heroActions {
@@ -36,6 +84,51 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-8);
+  animation: hero-rise 560ms var(--motion-ease) 500ms both;
+}
+
+.heroButton {
+  gap: var(--space-3);
+  transition: color var(--motion-normal), background-color var(--motion-normal), border-color var(--motion-normal), box-shadow var(--motion-normal), transform var(--motion-normal) var(--motion-ease);
+}
+
+.heroButton:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 3px var(--action-soft);
+}
+
+.heroButton.primaryButton:is(:hover, :focus-visible) {
+  background: var(--action-hover);
+  color: var(--action-text);
+  border-color: var(--action-hover);
+}
+
+.heroButton.resumeButton:is(:hover, :focus-visible) {
+  background: var(--action-soft);
+  color: var(--text-primary);
+  border-color: var(--action);
+}
+
+.heroButton:active {
+  transform: scale(.97);
+  box-shadow: none;
+}
+
+.heroButton svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  transition: transform var(--motion-normal) var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .heroButton:is(:hover, :focus-visible) .arrowIcon {
+    transform: translate3d(3px, -3px, 0);
+  }
+
+  .heroButton:is(:hover, :focus-visible) .downloadIcon {
+    transform: translate3d(0, 3px, 0);
+  }
 }
 
 .heroMeta {
@@ -45,6 +138,7 @@
   margin-top: var(--space-8);
   padding-top: var(--space-6);
   border-top: 1px solid var(--border-default);
+  animation: hero-rise 560ms var(--motion-ease) 600ms both;
 }
 
 .availability, .location, .caption {
@@ -67,8 +161,24 @@
 }
 
 .portrait {
+  --portrait-x: 0px;
+  --portrait-y: 0px;
+  --frame-x: 0px;
+  --frame-y: 0px;
+  --badge-x: 0px;
+  --badge-y: 0px;
   position: relative;
   padding: 0 0 var(--space-6) var(--space-6);
+}
+
+.portraitMedia {
+  animation: photo-reveal 620ms var(--motion-ease) 640ms both;
+  transition: transform var(--motion-normal) var(--motion-ease);
+}
+
+.portraitMedia > span {
+  animation: hero-fade 420ms var(--motion-ease) 930ms both;
+  transition: transform var(--motion-normal) var(--motion-ease);
 }
 
 .portrait::before {
@@ -76,11 +186,54 @@
   position: absolute;
   inset: var(--space-6) var(--space-6) var(--space-6) 0;
   border: 1px solid var(--border-strong);
+  animation: hero-fade 420ms var(--motion-ease) 930ms both;
+  transition: border-color var(--motion-normal), transform var(--motion-normal) var(--motion-ease);
+}
+
+@keyframes photo-reveal {
+  from { opacity: .65; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait:hover::before {
+    border-color: var(--action);
+    transform: translate3d(var(--frame-x), var(--frame-y), 0);
+  }
+
+  .portrait:hover .portraitMedia {
+    transform: translate3d(var(--portrait-x), var(--portrait-y), 0) scale(1.015);
+  }
+
+  .portrait:hover .portraitMedia > span {
+    transform: translate3d(var(--badge-x), var(--badge-y), 0);
+  }
+
+  .portrait:hover .caption {
+    color: var(--text-accent);
+  }
 }
 
 .caption {
   position: relative;
   margin-top: var(--space-4);
+  transition: color var(--motion-normal);
+  animation: hero-rise 420ms var(--motion-ease) 960ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroButton:is(:hover, :focus-visible, :active) {
+    transform: none;
+  }
+
+  .heroButton:is(:hover, :focus-visible) svg {
+    transform: none;
+  }
 }
 
 .processSection {
@@ -225,18 +378,24 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (min-width: 851px) and (max-width: 1150px) {
+  .hero h1 {
+    font-size: clamp(2.75rem, 5.4vw, 4.5rem);
+  }
+}
+
+@media (max-width: 850px) {
   .hero {
     grid-template-columns: 1fr;
     gap: var(--space-12);
-  }
-  .hero h1 {
-    max-width: 16ch;
   }
   .portrait {
     width: min(100%, 24rem);
     justify-self: center;
   }
+}
+
+@media (max-width: 700px) {
   .process {
     grid-template-columns: 1fr;
     gap: 0;
@@ -269,5 +428,12 @@
   .process p {
     grid-column: 2;
     margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(2.35rem, 10vw, 2.75rem);
+    line-height: 1.03;
   }
 }

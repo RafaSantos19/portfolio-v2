@@ -14,7 +14,7 @@
   font-size: var(--text-sm);
   text-decoration: none;
   cursor: pointer;
-  transition: color var(--motion-fast), border-color var(--motion-fast);
+  transition: color var(--motion-normal), border-color var(--motion-normal), background-color var(--motion-normal);
 }
 
 .lightLabel {
@@ -46,6 +46,7 @@
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
+  transition: color var(--motion-normal), background-color var(--motion-normal), border-color var(--motion-normal);
 }
 
 .select:hover {
@@ -69,9 +70,10 @@
   white-space: nowrap;
 }
 
-.switch:hover {
+.switch:is(:hover, :focus-visible) {
   color: var(--text-primary);
-  border-color: var(--border-strong);
+  border-color: var(--action);
+  background: var(--action-soft);
 }
 
 .languages {
@@ -85,8 +87,8 @@
 }
 
 .language[aria-current="true"] {
-  background: var(--bg-surface-strong);
-  border-color: var(--border-strong);
+  background: var(--action-soft);
+  border-color: var(--action);
 }
 
 .flag {

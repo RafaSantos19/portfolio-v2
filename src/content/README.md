@@ -20,7 +20,7 @@ O conteúdo está preenchido em português, inglês e espanhol a partir de `refe
 
 Os projetos acadêmicos preservam a distinção entre escopo planejado e entrega documentada. Os cases dos projetos têm rotas próprias; o status de publicação do case não representa o estágio de implementação do sistema. O primeiro artigo, `reusable-cms`, está escrito nos três idiomas. O arquivo de projetos extras está vazio até haver conteúdo real.
 
-`public/rafael-santos-curriculo.pdf` é uma versão em português preparada a partir do currículo fornecido, com layout próprio; o PDF de LinkedIn permanece como referência interna. O Cozinha.AI inclui imagem e link para o repositório de backend fornecido na descrição. A capa do Leaf.ON usa `public/leafOn.png`; o CMS da SMUL ainda não possui imagem. A experiência na TransUnião começa em novembro de 2023, conforme confirmação do autor.
+O currículo configurado em `src/config/site.ts` usa `public/RAFAEL_SANTOS-FULLSTACK.pdf`; o retrato usa `public/foto-perfil.png`. O Cozinha.AI inclui imagem e link para o repositório de backend fornecido na descrição. A capa do Leaf.ON usa `public/leafOn.png`; o CMS da SMUL ainda não possui imagem. A experiência na TransUnião começa em novembro de 2023, conforme confirmação do autor.
 
 ## Como consumir
 

@@ -3,7 +3,9 @@ import type { HomeContent } from "./types";
 export const home = {
   "introduction": "Olá, eu sou Rafael.",
   "headline": "Desenvolvo aplicações web",
-  "headlineMuted": "e sistemas internos.",
+  "headlineMuted": "e",
+  "headlineAccent": "sistemas internos",
+  "headlinePunctuation": ".",
   "summary": "Desenvolvedor Full Stack com foco em backend. Trabalho com TypeScript, Node.js, NestJS e React, do levantamento de requisitos à implementação.",
   "processTitle": "Como eu trabalho",
   "processDescription": "Entender o processo, organizar a solução e construir com clareza.",

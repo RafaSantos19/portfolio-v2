@@ -5,11 +5,9 @@
 > **Regra principal:** este arquivo deve ser atualizado conforme decisões importantes forem tomadas. Não duplicar informação desnecessária; registrar apenas o que ajuda a manter consistência de produto, design e implementação.
 
 
-> **Atualização em 2026-12-01:** os sete projetos possuem cases em `/[locale]/work/[slug]` nos três idiomas. A composição usa conteúdo TypeScript tipado, sem depender de MDX, e componentes separados para galeria, stack/links e narrativa. A galeria aceita imagens e vídeos; os arquivos atuais fornecem apenas capas. Artigos agora são carregados de arquivos `.md` com frontmatter YAML, com rota de leitura e filtro de publicação. O artigo `reusable-cms` está escrito e marcado como publicado nos três idiomas para avaliação local; as demais pautas foram removidas pelo autor. A home prioriza os dois projetos profissionais (CMS institucional e migração do Meu Imóvel Regular, com cases separados e links entre si), seguidos de Leaf.ON e Cozinha.AI, e apresenta menos seções. Consulte `src/content/projects/README.md` para manutenção dos cases.
+> **Estado em 2026-12-02:** as quatro páginas principais existem em `/pt`, `/en` e `/es`. Os sete projetos possuem cases em `/[locale]/work/[slug]`, com conteúdo TypeScript tipado e galeria opcional. Artigos usam `.md` com frontmatter YAML; `reusable-cms` está marcado como publicado nos três idiomas para avaliação local. A Home destaca CMS institucional, Meu Imóvel Regular, Leaf.ON e Cozinha.AI; processo e capacidades permanecem no código, fora da composição atual.
 >
-> **Estado em 2026-11-21:** as quatro páginas de `Wireframe/` foram transpostas para Next.js em `/pt` e `/en`, com componentes reutilizáveis, filtros, experiência e aparência persistida. Projetos e textos continuam como prévias identificadas; o design ainda está em evolução.
->
-> Consulte [Arquitetura](ARCHITECTURE.md), [Sistema de design](DESIGN_SYSTEM.md), [Histórico](CHANGELOG.md) e [Roadmap](ROADMAP.md) para o estado implementado e as pendências atuais. Os exemplos e planos abaixo representam a direção do projeto; não significam que MDX, páginas de detalhe ou publicação estejam prontos.
+> Consulte [Arquitetura](ARCHITECTURE.md), [Sistema de design](DESIGN_SYSTEM.md), [Histórico](CHANGELOG.md) e [Roadmap](ROADMAP.md) para o estado implementado e as pendências. Trechos abaixo que descrevem referências, ideias e decisões antigas são históricos; as seções de implementação foram atualizadas para refletir o código atual.
 
 ---
 
@@ -216,34 +214,32 @@ Referência para:
 
 ## 6. Arquitetura da Home
 
-A estrutura atual está aprovada como base.
+A composição atual é mais curta que o wireframe original:
 
 ```text
 Navbar
 ↓
 Hero
 ↓
-Interactive Signature
-↓
 Selected Work
 ↓
 Experience
 ↓
-Capabilities + Compact Tech Stack
-↓
-Recent Writing
+Recent Writing, quando houver publicação no idioma
 ↓
 Final CTA
 ↓
 Footer
 ```
 
+Interactive Signature e Capabilities foram implementados na transposição inicial, mas foram retirados da Home. Podem ser reavaliados sem pressupor que devam voltar.
+
 ### 6.1 Navbar
 
 Direção:
 
 ```text
-Rafael.   Home   Work   About   Writing      Let's Talk ↗   Theme   EN/PT
+Rafael.   Home   Work   About   Writing      Let's Talk ↗   Theme   PT/EN/ES
 ```
 
 Requisitos:
@@ -275,7 +271,7 @@ Available for selected freelance projects.
 São Paulo, Brazil.
 ```
 
-### 6.3 Interactive Signature
+### 6.3 Interactive Signature (fora da Home atual)
 
 Objetivo: criar um pequeno momento memorável.
 
@@ -332,7 +328,7 @@ Pode utilizar:
 
 A Home não deve reproduzir o CV inteiro.
 
-### 6.6 Capabilities
+### 6.6 Capabilities (fora da Home atual)
 
 Conteúdo inicial:
 
@@ -397,8 +393,8 @@ Direção atual:
 ### Conteúdo
 
 - JSON → textos simples de UI / labels;
-- TypeScript → conteúdo estruturado de páginas;
-- MDX → posts e case studies.
+- TypeScript → páginas, projetos e cases estruturados;
+- Markdown comum com frontmatter YAML → artigos.
 
 ### Deploy
 
@@ -416,74 +412,21 @@ Payload CMS pode ser integrado futuramente se houver necessidade real.
 
 ## 8. Estrutura de Pastas
 
-Direção atual:
+Estrutura principal implementada:
 
 ```text
 src/
-├── app/
-│   └── [locale]/
-│       └── (site)/
-│           ├── _components/
-│           │   ├── hero.tsx
-│           │   ├── process-signature.tsx
-│           │   └── capabilities.tsx
-│           │
-│           ├── work/
-│           ├── writing/
-│           ├── about/
-│           ├── layout.tsx
-│           └── page.tsx
-│
-├── components/
-│   ├── ui/
-│   ├── layout/
-│   ├── shared/
-│   └── motion/
-│
-├── features/
-│   ├── projects/
-│   ├── writing/
-│   └── experience/
-│
+├── app/[locale]/(site)/        # Home, Work, About, Writing e rotas [slug]
+├── components/{ui,layout,shared}/
+├── features/{projects,writing,experience}/
 ├── content/
-│   ├── pages/
-│   ├── projects/
-│   └── writing/
-│
-├── i18n/
-│   ├── messages/
-│   ├── config.ts
-│   └── types.ts
-│
-├── styles/
-│   ├── tokens/
-│   │   ├── colors.css
-│   │   ├── typography.css
-│   │   ├── spacing.css
-│   │   ├── radius.css
-│   │   └── motion.css
-│   │
-│   ├── reset.css
-│   └── globals.css
-│
-├── lib/
-│   ├── content/
-│   ├── motion/
-│   │   ├── gsap/
-│   │   ├── config.ts
-│   │   ├── variants.ts
-│   │   └── easings.ts
-│   ├── seo/
-│   └── utils/
-│
-├── hooks/
-│   └── use-reduced-motion.ts
-│
-├── config/
-│   ├── navigation.ts
-│   └── site.ts
-│
-└── types/
+│   ├── pages/                # Conteúdo estruturado das páginas
+│   ├── projects/             # Metadados, traduções e detalhes dos cases
+│   └── writing/articles/     # Markdown por slug e idioma
+├── i18n/messages/            # JSON por idioma
+├── styles/tokens/            # Cores, tipografia, espaçamento, raio e movimento
+├── lib/appearance.ts
+└── config/{navigation,site}.ts
 ```
 
 ---
@@ -745,12 +688,12 @@ Evitar valores arbitrários sem necessidade.
 
 ### Typography
 
-Direção:
+Tokens implementados em `src/styles/tokens/typography.css`:
 
 ```css
 :root {
-  --font-sans: "Inter", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-sans: var(--font-schibsted), "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), "SFMono-Regular", Consolas, monospace;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -758,8 +701,8 @@ Direção:
   --text-lg: 1.125rem;
   --text-xl: 1.5rem;
 
-  --display-sm: clamp(2.5rem, 6vw, 4rem);
-  --display-lg: clamp(3.5rem, 8vw, 6rem);
+  --display-sm: clamp(2.25rem, 4.5vw, 3.25rem);
+  --display-lg: clamp(2.75rem, 6.4vw, 5.75rem);
 }
 ```
 
@@ -778,7 +721,7 @@ Não utilizar um único formato para tudo.
 Usar para:
 
 - labels;
-- navegação;
+- labels de navegação;
 - ações comuns;
 - mensagens curtas de UI.
 
@@ -787,7 +730,8 @@ Exemplo:
 ```text
 src/i18n/messages/
 ├── pt-BR.json
-└── en-US.json
+├── en-US.json
+└── es-ES.json
 ```
 
 ### TypeScript
@@ -799,7 +743,8 @@ Exemplo:
 ```text
 src/content/pages/home/
 ├── pt-BR.ts
-└── en-US.ts
+├── en-US.ts
+└── es-ES.ts
 ```
 
 Benefícios:
@@ -809,49 +754,29 @@ Benefícios:
 - validação;
 - consistência entre idiomas.
 
-### MDX
+### Markdown comum
 
-Usar para:
-
-- posts;
-- case studies;
-- conteúdos longos;
-- conteúdo versionável em Git.
-
-Exemplo:
-
-```text
-src/content/projects/
-└── cms-platform/
-    ├── meta.ts
-    ├── pt-BR.mdx
-    └── en-US.mdx
-```
+Artigos ficam em `src/content/writing/articles/{slug}/{idioma}.md`, com frontmatter YAML validado. `react-markdown` e `remark-gfm` renderizam o corpo no servidor. O status de publicação é independente por idioma; a data vem do frontmatter e o tempo de leitura é calculado. Os cases permanecem em TypeScript, pois suas seções, links e mídias têm contratos estruturados. Consulte os guias de [artigos](../src/content/writing/README.md) e [cases](../src/content/projects/README.md).
 
 ---
 
 ## 14. Estratégia de Internacionalização
 
-Rotas:
+O segmento `[locale]` assume `pt`, `en` ou `es`. Rotas:
 
 ```text
-/pt
-/en
-
-/pt/work
-/en/work
-
-/pt/work/[slug]
-/en/work/[slug]
-
-/pt/writing
-/en/writing
+/[locale]
+/[locale]/work
+/[locale]/work/[slug]
+/[locale]/about
+/[locale]/writing
+/[locale]/writing/[slug]
 ```
 
 Direção atual:
 
 - idioma faz parte da URL;
-- suporte inicial para PT-BR e EN;
+- suporte atual para PT-BR, EN-US e ES-ES;
 - arquitetura deve permitir novos idiomas;
 - conteúdo versionado separadamente.
 
@@ -861,33 +786,23 @@ Evitar duplicar dados independentes de idioma.
 
 ## 15. Conteúdo de Projetos
 
-Dados independentes de tradução devem ficar em `meta.ts`.
+Dados independentes de tradução ficam em `src/content/projects/metadata.ts`. Os três arquivos de idioma guardam título, descrição, participação e texto alternativo; `details/{idioma}.ts` guarda seções, links e mídia dos cases.
 
 Exemplo:
 
 ```ts
-export const projectMeta = {
-  slug: "cms-platform",
+{
+  id: "smul-cms",
+  category: "professional",
+  organization: "Secretaria Municipal de Urbanismo e Licenciamento · PMSP",
+  stack: ["TypeScript", "Next.js", "React", "Payload CMS", "Lexical"],
   featured: true,
-
-  period: {
-    start: "2026-05",
-    end: null,
-  },
-
-  type: "professional",
-  role: "Full Stack Developer",
-
-  stack: [
-    "Next.js",
-    "Payload CMS",
-    "PostgreSQL",
-    "Docker",
-  ],
-};
+  imageSrc: null,
+  imageFit: "contain",
+}
 ```
 
-Conteúdo textual fica em MDX.
+O exemplo corresponde ao registro atual do CMS. O status `published` indica a existência do case local; o texto do projeto continua distinguindo funcionalidades planejadas de entregas documentadas.
 
 Estrutura ideal de Case Study:
 
@@ -922,6 +837,8 @@ CTA
 ---
 
 ## 16. Motion Architecture
+
+A implementação atual usa CSS. Motion for React, GSAP e os diretórios abaixo são opções futuras, não dependências instaladas ou arquivos existentes.
 
 ### Regra geral
 
@@ -1019,12 +936,7 @@ Obrigatório respeitar:
 prefers-reduced-motion
 ```
 
-Direção:
-
-```text
-hooks/
-└── use-reduced-motion.ts
-```
+O CSS atual respeita `prefers-reduced-motion`; um hook só deve ser criado se uma interação cliente precisar dessa leitura.
 
 Nenhum conteúdo importante deve depender de animação para ser compreendido.
 
@@ -1034,21 +946,21 @@ Nenhum conteúdo importante deve depender de animação para ser compreendido.
 
 ### `config/site.ts`
 
-Deve centralizar:
+Centraliza hoje nome, localização, idiomas, retrato, currículo, stack e contatos. A URL pública ainda depende do domínio. Exemplo resumido:
 
 ```ts
 export const siteConfig = {
   name: "Rafael Santos",
-  url: "...",
-
+  portrait: { src: "/foto-perfil.png", alt: "Rafael Santos" },
+  resume: "/RAFAEL_SANTOS-FULLSTACK.pdf",
   social: {
     github: "...",
     linkedin: "...",
     email: "...",
   },
 
-  locales: ["pt-BR", "en-US"],
-  defaultLocale: "pt-BR",
+  locales: ["pt", "en", "es"],
+  defaultLocale: "pt",
 };
 ```
 
@@ -1241,6 +1153,8 @@ Utilizar Next.js + React + TypeScript.
 
 Manter conteúdo inicialmente no Git através de JSON, TypeScript e MDX.
 
+**Evolução:** DEC-013 registra os formatos efetivamente adotados: JSON, TypeScript e Markdown comum para artigos.
+
 **Reason:**
 
 - versionamento;
@@ -1302,6 +1216,8 @@ CSS → Motion → GSAP
 
 Usar o segmento `[locale]` do App Router para `/pt` e `/en`, com redirecionamento de `/` para `/pt`. Manter labels em JSON e conteúdo estruturado em TypeScript por idioma. Adicionar uma biblioteca de i18n somente se surgir uma necessidade que a estrutura atual não resolva.
 
+**Evolução:** `/es` foi adicionado posteriormente, preservando o mesmo mecanismo. Ver DEC-013.
+
 ---
 
 ### DEC-008 — Tema inicial com CSS Variables
@@ -1340,6 +1256,8 @@ Usar tokens semânticos em CSS e `data-theme` no elemento `html`, persistido em 
 
 **Consequences:** É possível revisar a composição completa sem apresentar exemplos como entregas verificadas. As rotas de detalhe e o processador de MDX continuam pendentes. Contatos, currículo e retrato permanecem opcionais até receber dados reais.
 
+**Evolução:** os detalhes de projetos e artigos, contatos, currículo e retrato foram implementados/cadastrados depois. MDX deixou de ser requisito para o conteúdo atual. Ver DEC-013.
+
 ---
 
 ### DEC-011 — Tema e paleta como preferências globais
@@ -1366,9 +1284,23 @@ Usar tokens semânticos em CSS e `data-theme` no elemento `html`, persistido em 
 
 ---
 
+### DEC-013 — Três idiomas e detalhes com formatos próprios
+
+**Date:** 2026-12-02
+
+**Status:** Accepted; atualiza DEC-002, DEC-007 e DEC-010.
+
+**Context:** O projeto passou a oferecer cases e artigos reais em português, inglês e espanhol. Cases têm mídia, recursos e seções estruturadas; artigos precisam de autoria simples em Markdown.
+
+**Decision:** Manter `/pt`, `/en` e `/es` no segmento `[locale]`. Guardar metadados e detalhes dos sete projetos em TypeScript tipado por idioma. Guardar artigos em Markdown comum com frontmatter YAML, renderizados no servidor com `react-markdown` e GFM. Publicar artigos por idioma; calcular tempo de leitura do corpo. A Home apresenta quatro projetos e até dois artigos recentes, sem processo e capacidades na composição atual.
+
+**Consequences:** MDX não é necessário para os formatos atuais. Cases publicados indicam páginas locais, sem afirmar que cada sistema descrito foi concluído ou implantado. Artigos em rascunho e traduções ausentes não entram nas listagens ou nas rotas de leitura. Mudanças de conteúdo devem seguir os guias em `src/content/`.
+
+---
+
 ## 22. Roadmap Técnico
 
-O detalhamento atualizado está em [ROADMAP.md](ROADMAP.md). Itens de UI concluídos abaixo podem usar prévias de conteúdo; publicação depende de revisão editorial.
+O detalhamento e os critérios de lançamento estão em [ROADMAP.md](ROADMAP.md). Este quadro resume a implementação atual; marcações históricas da transposição inicial estão no changelog.
 
 ### Fase 1 — Foundation
 
@@ -1384,22 +1316,18 @@ O detalhamento atualizado está em [ROADMAP.md](ROADMAP.md). Itens de UI conclu�
 
 ### Fase 2 — Layout
 
-- [ ] Navbar;
-- [ ] Footer;
-- [ ] Container;
-- [ ] Section;
-- [ ] Typography primitives;
-- [ ] Buttons/Links;
-- [ ] Responsive grid.
+- [x] Cabeçalho, rodapé e container compartilhados;
+- [x] Botões, links, filtros e composição responsiva;
+- [x] Tokens de tipografia e fontes locais.
 
 ### Fase 3 — Home
 
 - [x] Hero;
-- [x] Interactive Signature;
+- [x] Interactive Signature implementada, mas fora da Home atual;
 - [x] Selected Work;
 - [x] Experience;
-- [x] Capabilities;
-- [x] Stack;
+- [x] Capabilities implementada, mas fora da Home atual;
+- [x] Stack nos dados dos projetos e cases;
 - [x] Recent Writing;
 - [x] CTA.
 
@@ -1408,20 +1336,20 @@ O detalhamento atualizado está em [ROADMAP.md](ROADMAP.md). Itens de UI conclu�
 - [x] `/work`;
 - [x] project previews;
 - [x] project metadata;
-- [ ] `[slug]`;
-- [ ] MDX rendering;
-- [ ] gallery;
-- [ ] case study layout.
+- [x] sete cases em `[slug]`, nos três idiomas;
+- [x] conteúdo de case em TypeScript tipado;
+- [x] galeria opcional de imagem/vídeo;
+- [x] layout de case com recursos e narrativa.
 
 ### Fase 5 — Writing
 
 - [x] `/writing`;
-- [ ] posts;
-- [ ] `[slug]`;
-- [x] metadata;
-- [ ] MDX components;
-- [ ] syntax highlighting;
-- [ ] reading time.
+- [x] primeiro artigo marcado como publicado nos três idiomas;
+- [x] leitura em `[slug]`;
+- [x] frontmatter YAML validado;
+- [x] Markdown e GFM renderizados no servidor;
+- [x] tempo de leitura calculado;
+- [ ] avaliar destaque de sintaxe se houver necessidade editorial.
 
 ### Fase 6 — Motion
 
@@ -1435,10 +1363,10 @@ O detalhamento atualizado está em [ROADMAP.md](ROADMAP.md). Itens de UI conclu�
 
 ### Fase 7 — Quality
 
-- [ ] accessibility;
-- [ ] keyboard navigation;
-- [ ] reduced motion;
-- [ ] responsive QA;
+- [x] navegação por teclado nos controles existentes;
+- [x] preferência por movimento reduzido;
+- [ ] auditoria de acessibilidade com leitor de tela e contraste;
+- [ ] QA visual com conteúdo final e dispositivos reais;
 - [ ] Lighthouse;
 - [x] metadata;
 - [ ] OpenGraph;
@@ -1469,7 +1397,7 @@ O detalhamento atualizado está em [ROADMAP.md](ROADMAP.md). Itens de UI conclu�
 - [ ] revisão de acessibilidade/contraste;
 - [x] layouts mobile implementados; QA em dispositivos reais pendente;
 - [x] layouts tablet implementados;
-- [x] páginas internas de listagem e apresentação; detalhes pendentes.
+- [x] páginas internas de listagem, sete cases e rota de artigos;
 
 ### Código
 
@@ -1481,6 +1409,8 @@ O detalhamento atualizado está em [ROADMAP.md](ROADMAP.md). Itens de UI conclu�
 - [x] componentes;
 - [x] páginas;
 - [x] motion inicial em CSS;
+- [x] suporte a português, inglês e espanhol;
+- [x] conteúdo de projetos e artigos com rotas de detalhe;
 
 ---
 
@@ -1488,9 +1418,9 @@ O detalhamento atualizado está em [ROADMAP.md](ROADMAP.md). Itens de UI conclu�
 
 Ainda precisam ser definidas:
 
-- [x] versão do Next.js: 16.4.2 (versão já instalada na base);
+- [x] Next.js 16.4.6 instalado em 2026-12-02;
 - [x] estratégia inicial de i18n: segmento `[locale]` sem biblioteca adicional;
-- [ ] biblioteca/processador de MDX;
+- [x] Markdown comum para artigos e TypeScript para cases; MDX fora do escopo atual;
 - [ ] tipografia final;
 - [ ] estratégia de icons;
 - [x] mecanismo de theme switching;
@@ -1499,6 +1429,7 @@ Ainda precisam ser definidas:
 - [ ] syntax highlighting;
 - [ ] OpenGraph generation;
 - [ ] necessidade futura de CMS.
+- [ ] verificar advisories aplicáveis e alinhar `eslint-config-next` antes do lançamento.
 
 ---
 

@@ -1,14 +1,14 @@
 # Sistema de design em evolução
 
-Versão visual: **0.1 — transposição do wireframe**, em 2026-11-21. A composição inicial está implementada; tipografia, conteúdo e acabamento podem mudar.
+Versão visual de origem: **0.1 — transposição do wireframe**, em 2026-11-21. Estado documentado em **2026-12-02**; tipografia, conteúdo e acabamento ainda podem mudar.
 
 ## Direção atual
 
 Interface editorial, com tipografia expressiva, linhas de separação, áreas de projeto amplas e metadados monoespaçados. A referência de implementação é a pasta `Wireframe/`, preservada como fonte original.
 
-A página inicial segue: apresentação → processo → projetos → experiência → capacidades e stack → textos → contato. As páginas internas reaproveitam os mesmos elementos visuais, com composição própria.
+A página inicial renderiza: apresentação → quatro projetos selecionados → experiência → até dois textos recentes → contato. Processo e capacidades permanecem no código, mas saíram da composição atual. As páginas internas reaproveitam elementos visuais com composição própria; cases e artigos têm páginas de leitura.
 
-As imagens pontilhadas são reservas explícitas para mídia real. Não foram criados retratos, screenshots, métricas nem resultados fictícios.
+As áreas pontilhadas indicam mídia ainda ausente em alguns cases. Retrato, currículo e algumas capas já foram cadastrados; não foram criados screenshots, métricas ou resultados fictícios para preencher lacunas.
 
 ## Tokens
 
@@ -56,6 +56,8 @@ Schibsted Grotesk e JetBrains Mono reproduzem a escolha do wireframe. Arquivos W
 - As abas de experiência usam `tablist`, `tab`, `tabpanel`, foco móvel e teclas esquerda/direita, Home e End.
 - A navegação identifica a página atual com `aria-current="page"`.
 - A assinatura de processo responde a hover e foco; as etapas permanecem legíveis sem movimento.
+- Na Hero da Home, o título permanece um único `h1`: duas linhas lógicas entram em sequência, “sistemas internos” mantém o contraste principal e o ponto final usa a cor de destaque. A entrada do cabeçalho, texto, ações e retrato termina em aproximadamente 1,4 segundo.
+- O retrato usa parallax de até 4 px no painel, 6 px na moldura e 3 px na etiqueta, somente com ponteiro fino e movimento permitido. Os botões da Hero, os links sociais e a navegação têm feedback curto de hover e foco; `prefers-reduced-motion` preserva tudo legível sem movimento.
 - Estados pendentes são informativos. Não parecem botões habilitados e não abrem destinos inexistentes.
 
 A lista de projetos combina destaque amplo e itens em duas colunas. Artigos usam linhas editoriais. Em telas menores, a composição passa para uma coluna e a assinatura de processo se torna vertical.
@@ -70,7 +72,7 @@ A entrega deve ser revisada em 320px, 390px, 768px, 1024px e desktop. A ausênci
 
 1. Defina a necessidade e quais páginas serão afetadas.
 2. Altere tokens para decisões globais e CSS Modules para decisões locais.
-3. Verifique os dois idiomas, os dois temas e as três paletas.
+3. Verifique os três idiomas, os dois temas e as três paletas.
 4. Confira teclado, movimento reduzido e telas pequenas.
 5. Registre a entrega em `CHANGELOG.md` e atualize esta especificação se houver uma nova regra.
 6. Registre alternativas e consequências no Decision Log quando a decisão for duradoura.

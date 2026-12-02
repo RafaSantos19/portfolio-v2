@@ -2,6 +2,22 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-02 — entrada e microinterações da Hero
+
+- Título principal mantido como um `h1` com duas linhas lógicas reveladas por máscara. A expressão “sistemas internos” ganha contraste e o ponto final usa a cor de destaque em português, inglês e espanhol.
+- Cabeçalho e elementos da Hero entram em sequência breve. O retrato preserva a mídia e recebe parallax leve por variáveis CSS controladas por um componente cliente pequeno, sem estado React por movimento.
+- Botões da Hero receberam ícones, deslocamento e feedback de pressão; links sociais, navegação e seletores de aparência/idioma receberam estados mais claros de hover e foco. O indicador de scroll foi dispensado porque o CTA “Ver projetos” já oferece esse destino.
+- `prefers-reduced-motion` remove a entrada e o parallax; a Hero continua legível sem JavaScript. Nenhuma dependência foi adicionada.
+- Validação: `npm run typecheck`, `npx eslint src` e `npm run build` passaram; 39 páginas geradas. HTML estático verificado com um `h1` e um `main` por Home, retrato e link de projetos em `/pt`, `/en` e `/es`. `npm test` falhou antes de executar os testes por `uv_os_get_passwd`/`ENOMEM` no carregamento de `tsx`; `npm run lint` continua falhando no JavaScript exportado em `Wireframe/_runtime/`, fora de `src`.
+- Comparação visual em navegador não realizada nesta sessão; responsividade, animação e parallax ainda precisam de inspeção visual.
+
+## 2026-12-02 — documentação alinhada ao projeto atual
+
+- README, guia geral de conteúdo, arquitetura, sistema de design, roadmap e contexto atualizados para três idiomas, sete cases e o artigo `reusable-cms` publicado para avaliação local.
+- Home atual, formato dos cases em TypeScript e artigos em Markdown, contatos e arquivos já cadastrados descritos conforme o código. DEC-013 registra a evolução das decisões iniciais; registros anteriores permanecem como histórico.
+- Pendências de revisão editorial, mídia, acessibilidade, deploy e alinhamento de versões mantidas no roadmap. `references/README.md` já tinha alterações locais do autor e não foi editado nesta entrega.
+- Verificação: rotas, configurações, conteúdo e versões instaladas conferidos no repositório; links relativos dos documentos editados e `git diff --check` verificados. Apenas documentação alterada, sem build ou testes de aplicação nesta entrega.
+
 ## 2026-12-01 — primeiro artigo: CMS reutilizável
 
 - Artigo `reusable-cms` escrito em português, inglês e espanhol, a partir da documentação da base CMS da SMUL, e marcado como publicado para avaliação local.

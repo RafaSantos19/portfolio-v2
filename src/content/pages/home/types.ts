@@ -2,6 +2,8 @@ export type HomeContent = {
   introduction: string;
   headline: string;
   headlineMuted: string;
+  headlineAccent: string;
+  headlinePunctuation: string;
   summary: string;
   processTitle: string;
   processDescription: string;

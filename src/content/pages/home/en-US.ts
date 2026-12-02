@@ -3,7 +3,9 @@ import type { HomeContent } from "./types";
 export const home = {
   "introduction": "Hi, I'm Rafael.",
   "headline": "I develop web applications",
-  "headlineMuted": "and internal systems.",
+  "headlineMuted": "and",
+  "headlineAccent": "internal systems",
+  "headlinePunctuation": ".",
   "summary": "Full Stack Developer with a backend focus. I work with TypeScript, Node.js, NestJS and React, from requirements gathering to implementation.",
   "processTitle": "How I work",
   "processDescription": "Understand the process, structure the solution and build with clarity.",

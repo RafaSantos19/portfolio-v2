@@ -16,3 +16,90 @@
 - https://www.dark.design/
 - https://recent.design/?ref=godly
 - https://minimal.gallery/
+
+
+--- 
+
+# Referências especificas
+
+01 · PROJETOS / HOVER
+Surya Aditya - https://www.landing.love/sites/surya-aditya-2/
+Portfólio de desenvolvedor criativo com fundo preto, tipografia clara, acento verde e projetos organizados como um índice editorial.
+
+O que aproveitaria: hovers nos projetos, transições rápidas e organização dos metadados. Não copiaria necessariamente os shaders. 
+landing.love
+
+
+02 · TIPOGRAFIA / SCROLL
+Corentin Bernadou - https://www.landing.love/sites/corentinbernadou/
+Uma referência mais experimental, com títulos repetidos, estética escura e navegação baseada em movimento contínuo.
+
+O que aproveitaria: ritmo tipográfico, numeração editorial e transições entre projetos. Não replicaria o scroll infinito como navegação principal. 
+landing.love
+
+03 · PROFUNDIDADE / IMAGEM
+Arnaud Alves - https://www.landing.love/sites/arnaudalves/
+Fundo preto com iluminação colorida localizada atrás dos projetos, mockups centrais e pequenas legendas nas bordas.
+
+O que aproveitaria: luz ambiental sutil, transições de imagens e separação entre fundo e elemento principal. Isso pode inspirar a apresentação das suas thumbnails. 
+landing.love
+
+04 · COMPOSIÇÃO / REVELAÇÃO
+Martin Cantonny - https://www.landing.love/sites/martincantonny/
+Uma composição editorial contida, com grid rígido, legendas pequenas e imagens que mudam de posição durante a navegação.
+
+O que aproveitaria: revelação de texto linha a linha e entrada das imagens. É especialmente interessante para a sua Hero e seção de trajetória. 
+landing.love
+
+05 · HERO / MOTION
+Dominik Kostolnik - https://www.landing.love/sites/dkton/
+Usa títulos grandes, etiquetas pequenas, navbar compacta e movimentos tipográficos expressivos.
+
+O que aproveitaria: contraste de escala, entrada dos títulos e mudança de previews de projetos. O amarelo não é relevante; é a linguagem de movimento que interessa. 
+landing.love
+
+
+06 · EXPLORAÇÃO EXPERIMENTAL
+niceunderground - https://www.landing.love/sites/niceunderground/
+https://niceunderground.xyz/
+Portfólio escuro que utiliza distorção de tipografia, WebGL, transições de imagem e efeitos de glitch.
+
+O que aproveitaria: experimentar uma microinteração tipográfica pontual, talvez no nome ou em um indicador. Não aplicaria distorções ao texto principal. 
+landing.love
+
+## OUtras referências
+
+- https://sweetjusticesound.com/
+- https://www.landing.love/sites/eemelihaakana/ || https://eemelihaakana.com/
+- https://lhbzr.com/
+- https://www.regisgrumberg.com/
+- https://hubtown.co.in/
+
+# Componentes específicos do 21st.dev que eu testaria
+
+*Gradiente*
+- https://dev.21st.dev/@amanshakya307/components/velaris
+
+*Navbar*
+- https://dev.21st.dev/@hardikkashiyani123456788/components/sterling-gate-kinetic-navigation
+- https://dev.21st.dev/@automateflows/components/liquid-glass-spotlight-navigation
+
+*Footer*
+- https://dev.21st.dev/@kedhareswer/components/halftone-wordmark-footer
+
+*Text*
+- https://dev.21st.dev/@motiondotdev/components/motion-scramble-text
+- https://dev.21st.dev/@hyperiux/components/glowing-text
+- https://dev.21st.dev/@dillionverma/components/morphing-text
+- https://dev.21st.dev/@daiwiikharihar/components/hero-shutter-text
+
+*Buttons*
+- https://dev.21st.dev/@xubohuah/components/flow-button
+- https://dev.21st.dev/@dillionverma/components/rainbow-button
+- https://dev.21st.dev/@radiumcoders/components/evilbuttons-3d-button
+
+*Loading*
+- https://21st.dev/@ruixen.ui/components/progressive-flux-loader
+- https://21st.dev/@ibelick/components/loader
+- https://21st.dev/@paceui/components/dot-loader
+- https://21st.dev/@molecule-lab-rushil/components/morphing-square

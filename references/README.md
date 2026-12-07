@@ -103,3 +103,6 @@ landing.love
 - https://21st.dev/@ibelick/components/loader
 - https://21st.dev/@paceui/components/dot-loader
 - https://21st.dev/@molecule-lab-rushil/components/morphing-square
+
+*Cards*  
+- https://dev.21st.dev/@maudbenaddi/components/notched-project-card

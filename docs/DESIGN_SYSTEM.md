@@ -41,7 +41,7 @@ Cores hexadecimais ficam no arquivo de tokens; componentes consomem papéis sem�
 
 Cada paleta tem tema escuro e claro. A primeira visita abre em Unix-like escuro, conforme a direção atual. A preferência explícita é persistida; a preferência do sistema operacional não é utilizada nesta versão.
 
-Os seletores aparecem no cabeçalho em telas largas e no rodapé em todas as larguras. O tema e o idioma continuam acessíveis no cabeçalho móvel. O encurtamento da navegação ao rolar é progressivo: usa CSS quando o navegador suporta `animation-timeline`.
+O cabeçalho mantém tema e idioma acessíveis em todas as larguras. O idioma aparece como sigla e abre uma lista com os nomes completos; no rodapé, os três idiomas ficam visíveis como links. A seleção de paleta permanece no rodapé. Até 960px, as páginas e o contato ficam em um menu hambúrguer abaixo da linha principal. A navegação fixa conserva seus controles ao rolar.
 
 ## Tipografia
 
@@ -55,6 +55,7 @@ Schibsted Grotesk e JetBrains Mono reproduzem a escolha do wireframe. Arquivos W
 - Filtros usam botões reais, `aria-pressed`, contagem por categoria e anúncio do total de resultados.
 - As abas de experiência usam `tablist`, `tab`, `tabpanel`, foco móvel e teclas esquerda/direita, Home e End.
 - A navegação identifica a página atual com `aria-current="page"`.
+- A navegação do cabeçalho usa texto e sublinhado para o item ativo; o contato é um link discreto. No mobile, o botão do menu anuncia o estado aberto/fechado, e a lista fecha ao navegar, clicar fora ou pressionar Escape. O seletor de idioma preserva a rota atual e oferece fechamento por Escape.
 - A assinatura de processo responde a hover e foco; as etapas permanecem legíveis sem movimento.
 - Na Hero da Home, o título permanece um único `h1`: duas linhas lógicas entram em sequência, “sistemas internos” mantém o contraste principal e o ponto final usa a cor de destaque. A entrada do cabeçalho, texto, ações e retrato termina em aproximadamente 1,4 segundo.
 - O retrato usa parallax de até 4 px no painel, 6 px na moldura e 3 px na etiqueta, somente com ponteiro fino e movimento permitido. Os botões da Hero, os links sociais e a navegação têm feedback curto de hover e foco; `prefers-reduced-motion` preserva tudo legível sem movimento.

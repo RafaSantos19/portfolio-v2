@@ -29,7 +29,6 @@ Portfólio de desenvolvedor criativo com fundo preto, tipografia clara, acento v
 O que aproveitaria: hovers nos projetos, transições rápidas e organização dos metadados. Não copiaria necessariamente os shaders. 
 landing.love
 
-
 02 · TIPOGRAFIA / SCROLL
 Corentin Bernadou - https://www.landing.love/sites/corentinbernadou/
 Uma referência mais experimental, com títulos repetidos, estética escura e navegação baseada em movimento contínuo.
@@ -67,7 +66,7 @@ Portfólio escuro que utiliza distorção de tipografia, WebGL, transições de 
 O que aproveitaria: experimentar uma microinteração tipográfica pontual, talvez no nome ou em um indicador. Não aplicaria distorções ao texto principal. 
 landing.love
 
-## OUtras referências
+## Outras referências
 
 - https://sweetjusticesound.com/
 - https://www.landing.love/sites/eemelihaakana/ || https://eemelihaakana.com/
@@ -75,7 +74,7 @@ landing.love
 - https://www.regisgrumberg.com/
 - https://hubtown.co.in/
 
-# Componentes específicos do 21st.dev que eu testaria
+# Componentes específicos 
 
 *Gradiente*
 - https://dev.21st.dev/@amanshakya307/components/velaris
@@ -106,3 +105,25 @@ landing.love
 
 *Cards*  
 - https://dev.21st.dev/@maudbenaddi/components/notched-project-card
+
+---
+
+# https://ui.aceternity.com/components/
+
+*Hover Image Links* - Interessante para projetos
+- https://ui.aceternity.com/interactions/hover-image-links
+
+*Meteor Effect*
+- https://ui.aceternity.com/components/meteors
+
+*Spotlight* - Interessante para o Hero da Home
+- https://ui.aceternity.com/components/spotlight
+- https://ui.aceternity.com/components/spotlight-new
+
+*Glowing Effect* - Interessante para alguns cards
+- https://ui.aceternity.com/components/glowing-effect
+
+*3D Card Effect* - Pode ser interessante para os cards dos projetos
+- https://ui.aceternity.com/components/3d-card-effect
+
+- 

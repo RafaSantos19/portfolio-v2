@@ -17,7 +17,7 @@
   top: var(--space-4);
   z-index: 10;
   padding-inline: var(--page-gutter);
-  margin-top: var(--space-8);
+  margin-top: var(--space-6);
 }
 
 .header:has(+ main #hero-title) {
@@ -34,10 +34,10 @@
   margin-inline: auto;
   display: flex;
   align-items: center;
-  gap: var(--space-6);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-6);
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-6);
   background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-pill);
   transition: background-color var(--motion-normal), border-color var(--motion-normal);
 }
@@ -68,6 +68,7 @@
 .nav {
   display: flex;
   gap: var(--space-1);
+  margin-inline: auto;
 }
 
 .nav a {
@@ -76,64 +77,122 @@
   min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-pill);
-  font-size: var(--text-base);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
   text-decoration: none;
-  transition: background-color var(--motion-normal), color var(--motion-normal);
+  transition: color var(--motion-normal);
 }
 
 .nav a::after {
   content: "";
   position: absolute;
   inset-inline: var(--space-3);
-  bottom: .4rem;
-  height: 1px;
+  bottom: .35rem;
+  height: 2px;
   background: var(--action);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--motion-normal) var(--motion-ease);
 }
 
-.nav a:not([aria-current="page"]):is(:hover, :focus-visible)::after {
+.nav a:is(:hover, :focus-visible, [aria-current="page"])::after {
   transform: scaleX(1);
 }
 
-.nav a:hover {
-  background: var(--bg-surface-strong);
+.nav a:is(:hover, :focus-visible, [aria-current="page"]) {
+  color: var(--text-primary);
 }
 
-.nav a[aria-current="page"] {
-  background: var(--text-primary);
-  color: var(--bg-page);
+.nav .mobileContact,
+.mobileNav,
+.menuToggle {
+  display: none;
+}
+
+.menuToggle {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: .25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.menuToggle:is(:hover, :focus-visible),
+.menuToggle[aria-expanded="true"] {
+  border-color: var(--action);
+  background: var(--action-soft);
+}
+
+.menuLine {
+  width: 1.125rem;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  transition: transform var(--motion-fast), opacity var(--motion-fast);
+}
+
+.menuToggle[aria-expanded="true"] .menuLine:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menuToggle[aria-expanded="true"] .menuLine:nth-child(2) {
+  opacity: 0;
+}
+
+.menuToggle[aria-expanded="true"] .menuLine:last-child {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin-left: auto;
+  gap: var(--space-4);
 }
 
 .appearance {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 .contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  border-left: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
+  transition: color var(--motion-fast);
 }
 
-@media (max-width: 1150px) {
-  .palette {
-    display: none;
-  }
-  .inner {
-    gap: var(--space-3);
-  }
+.contact span {
+  color: var(--action);
+  transition: transform var(--motion-fast) var(--motion-ease);
 }
 
-@media (max-width: 850px) {
+.contact:is(:hover, :focus-visible) {
+  color: var(--action);
+}
+
+.contact:is(:hover, :focus-visible) span {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 960px) {
   .header {
     top: var(--space-2);
     margin-top: var(--space-4);
@@ -144,63 +203,58 @@
     padding: var(--space-3);
     gap: var(--space-2);
   }
+  .brand {
+    order: 0;
+  }
+  .actions {
+    order: 1;
+    margin-left: auto;
+  }
+  .menuToggle {
+    order: 2;
+    display: inline-flex;
+  }
   .nav {
     order: 3;
     width: 100%;
-    justify-content: center;
+    display: none;
+    margin-inline: 0;
     border-top: 1px solid var(--border-subtle);
     padding-top: var(--space-2);
   }
-  .actions {
+  .mobileNavOpen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nav a {
+    justify-content: flex-start;
+    min-height: 3rem;
+    padding-inline: var(--space-3);
+  }
+  .nav a::after {
+    left: var(--space-3);
+    right: auto;
+    width: 2rem;
+  }
+  .mobileNav .mobileContact {
+    display: inline-flex;
+    align-items: center;
     gap: var(--space-2);
+    margin-top: var(--space-2);
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-weight: 600;
   }
-  .contact {
-    padding-inline: var(--space-4);
+  .mobileContact span {
+    color: var(--action);
   }
-}
-
-@media (max-width: 480px) {
   .contact {
     display: none;
   }
-  .nav {
-    justify-content: space-between;
-  }
-  .nav a {
-    padding-inline: var(--space-3);
-    font-size: var(--text-sm);
-  }
 }
 
-@supports (animation-timeline: scroll()) {
-  @media (min-width: 1151px) and (prefers-reduced-motion: no-preference) {
-    .inner {
-      animation: compact linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 240px;
-    }
-    .appearance {
-      overflow: hidden;
-      animation: fade linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 240px;
-    }
-  }
-}
-
-@keyframes compact {
-  to {
-    max-width: 50rem;
-  }
-}
-
-@keyframes fade {
-  from {
-    max-width: 21rem;
-  }
-  to {
-    max-width: 0;
-    opacity: 0;
-    visibility: hidden;
+@media (max-width: 360px) {
+  .brand::before {
+    display: none;
   }
 }

@@ -248,7 +248,7 @@ Requisitos:
 - sticky;
 - CTA comercial discreto;
 - idioma e tema visualmente secundários;
-- movimento suave ao rolar.
+- controles de idioma e tema acessíveis durante a rolagem.
 
 ### 6.2 Hero
 
@@ -1295,6 +1295,20 @@ Usar tokens semânticos em CSS e `data-theme` no elemento `html`, persistido em 
 **Decision:** Manter `/pt`, `/en` e `/es` no segmento `[locale]`. Guardar metadados e detalhes dos sete projetos em TypeScript tipado por idioma. Guardar artigos em Markdown comum com frontmatter YAML, renderizados no servidor com `react-markdown` e GFM. Publicar artigos por idioma; calcular tempo de leitura do corpo. A Home apresenta quatro projetos e até dois artigos recentes, sem processo e capacidades na composição atual.
 
 **Consequences:** MDX não é necessário para os formatos atuais. Cases publicados indicam páginas locais, sem afirmar que cada sistema descrito foi concluído ou implantado. Artigos em rascunho e traduções ausentes não entram nas listagens ou nas rotas de leitura. Mudanças de conteúdo devem seguir os guias em `src/content/`.
+
+---
+
+### DEC-014 — Simplificar a navegação principal
+
+**Date:** 2026-12-09
+
+**Status:** Accepted; ajusta a apresentação de DEC-011.
+
+**Context:** Os controles de paleta, tema, três bandeiras e contato competiam com a navegação. A compactação por scroll escondia o idioma e o tema no desktop.
+
+**Decision:** Manter links de navegação com estado ativo por sublinhado, contato em link de texto, tema compacto e idioma em um menu textual no cabeçalho. Até 960px, apresentar os links e o contato em um menu hambúrguer; tema e idioma continuam visíveis. Manter a paleta e os três links de idioma no rodapé. Remover a compactação que ocultava controles ao rolar.
+
+**Consequences:** O cabeçalho preserva acesso às preferências em todas as larguras. A troca de idioma continua carregando um novo documento e preservando a rota atual.
 
 ---
 

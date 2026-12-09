@@ -7,6 +7,8 @@
   },
   "ui": {
     "mainNavigation": "Navegação principal",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
     "skipToContent": "Pular para o conteúdo",
     "switchLanguage": "Selecionar idioma",
     "switchTheme": "Alternar tema",

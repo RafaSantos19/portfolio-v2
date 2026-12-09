@@ -2,6 +2,13 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-09 — navegação mais limpa
+
+- Cabeçalho com links editoriais e sublinhado ativo, contato em texto, tema compacto e menu de idiomas com siglas e nomes completos. Paleta mantida no rodapé; links de idioma do rodapé agora usam siglas textuais.
+- Em telas até 960px, menu hambúrguer com navegação vertical e contato. O botão anuncia o estado, mantém ordem de foco coerente com a disposição visual e fecha a lista ao navegar, clicar fora ou pressionar Escape. Rótulos adicionados nos três idiomas.
+- Removida a compactação por scroll que escondia idioma e tema. O menu de idiomas usa `details` nativo, permite fechamento por Escape e preserva a rota ao trocar de idioma.
+- Validação: `npm.cmd run typecheck`, ESLint dos componentes de navegação, `npm.cmd run build` com 39 páginas geradas e `git diff --check` passaram. HTML gerado conferido nos três idiomas para botão, estado inicial fechado, lista e contato. A captura visual headless não foi concluída neste ambiente: Edge falhou no processo gráfico e Brave não produziu imagem. Revisão visual e interação no navegador permanecem pendentes.
+
 ## 2026-12-02 — entrada e microinterações da Hero
 
 - Título principal mantido como um `h1` com duas linhas lógicas reveladas por máscara. A expressão “sistemas internos” ganha contraste e o ponto final usa a cor de destaque em português, inglês e espanhol.

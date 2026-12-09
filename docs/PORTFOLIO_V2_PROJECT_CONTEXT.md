@@ -1312,6 +1312,20 @@ Usar tokens semânticos em CSS e `data-theme` no elemento `html`, persistido em 
 
 ---
 
+### DEC-015 — Redimensionar o cabeçalho ao rolar
+
+**Date:** 2026-12-09
+
+**Status:** Accepted; complementa DEC-014 e DEC-006.
+
+**Context:** A referência Resizable Navbar da Aceternity usa um limiar de rolagem para reduzir a largura. O portfólio já tinha uma compactação que escondia controles e foi removida em DEC-014.
+
+**Decision:** Após 100px de rolagem, reduzir a largura do cabeçalho com transição em CSS e aplicar sombra e desfoque discretos. Manter links, tema, idioma e contato visíveis conforme a largura da tela; conservar o menu móvel aberto em largura integral. Usar um pequeno limite cliente para observar o scroll, sem adicionar Motion, Tailwind ou a implementação visual da biblioteca.
+
+**Consequences:** O comportamento funciona com os tokens e as paletas existentes. Em telas muito estreitas, a largura não diminui para evitar compressão dos controles. A preferência por movimento reduzido elimina a transição.
+
+---
+
 ## 22. Roadmap Técnico
 
 O detalhamento e os critérios de lançamento estão em [ROADMAP.md](ROADMAP.md). Este quadro resume a implementação atual; marcações históricas da transposição inicial estão no changelog.

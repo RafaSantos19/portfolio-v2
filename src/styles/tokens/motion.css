@@ -1,12 +1,15 @@
 :root {
   --motion-fast: 150ms;
   --motion-normal: 250ms;
+  --motion-slow: 650ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-gentle: cubic-bezier(0.25, 0.7, 0.25, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-fast: 0ms;
     --motion-normal: 0ms;
+    --motion-slow: 0ms;
   }
 }

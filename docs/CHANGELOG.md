@@ -2,6 +2,13 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-09 — navbar redimensionável ao rolar
+
+- Adaptado o comportamento da referência Resizable Navbar: depois de 100px de rolagem, o cabeçalho reduz a largura com transição em CSS e recebe sombra e desfoque discretos. A implementação usa um pequeno componente cliente e mantém a navegação, o tema e o idioma visíveis.
+- A transição passou a animar a largura efetiva por 650ms, com uma curva de aceleração mais gradual. Isso evita a pausa visual que ocorria ao animar `max-width` em viewports menores que o limite inicial.
+- Em telas até 400px, a largura não diminui; no mobile, o menu aberto usa toda a largura disponível. A preferência por movimento reduzido elimina a transição. Nenhuma dependência foi adicionada.
+- Validação: `npm.cmd run typecheck`, ESLint dos componentes alterados, `npm.cmd run build` com 39 páginas geradas e `git diff --check` passaram. O HTML estático em português mantém cabeçalho, menu, controles e `main`. Animação e larguras renderizadas ainda precisam de inspeção visual em navegador.
+
 ## 2026-12-09 — navegação mais limpa
 
 - Cabeçalho com links editoriais e sublinhado ativo, contato em texto, tema compacto e menu de idiomas com siglas e nomes completos. Paleta mantida no rodapé; links de idioma do rodapé agora usam siglas textuais.

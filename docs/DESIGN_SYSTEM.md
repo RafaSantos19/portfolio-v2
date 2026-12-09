@@ -41,7 +41,7 @@ Cores hexadecimais ficam no arquivo de tokens; componentes consomem papéis sem�
 
 Cada paleta tem tema escuro e claro. A primeira visita abre em Unix-like escuro, conforme a direção atual. A preferência explícita é persistida; a preferência do sistema operacional não é utilizada nesta versão.
 
-O cabeçalho mantém tema e idioma acessíveis em todas as larguras. O idioma aparece como sigla e abre uma lista com os nomes completos; no rodapé, os três idiomas ficam visíveis como links. A seleção de paleta permanece no rodapé. Até 960px, as páginas e o contato ficam em um menu hambúrguer abaixo da linha principal. A navegação fixa conserva seus controles ao rolar.
+O cabeçalho mantém tema e idioma acessíveis em todas as larguras. O idioma aparece como sigla e abre uma lista com os nomes completos; no rodapé, os três idiomas ficam visíveis como links. A seleção de paleta permanece no rodapé. Até 960px, as páginas e o contato ficam em um menu hambúrguer abaixo da linha principal. Após 100px de rolagem, a navegação reduz sua largura: até 54rem no desktop e a 90% do espaço disponível em telas de 401px a 960px. Nesse estado, ganha sombra discreta e superfície levemente translúcida com desfoque. Até 400px e enquanto o menu móvel está aberto, mantém a largura integral para acomodar os controles. Tema e idioma permanecem visíveis durante a rolagem. Movimento reduzido remove a transição.
 
 ## Tipografia
 

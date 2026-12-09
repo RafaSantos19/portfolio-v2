@@ -47,7 +47,7 @@ Hero, assinatura de processo e capacidades continuam locais à Home. A composiç
 
 ## Server e Client Components
 
-Páginas, layouts e seções estáticas são Server Components. Os limites cliente são os controles de aparência/idioma, navegação ativa, filtros e abas de experiência.
+Páginas, layouts e seções estáticas são Server Components. Os limites cliente são os controles de aparência/idioma, navegação ativa, o invólucro do cabeçalho que observa o limiar de rolagem, filtros e abas de experiência.
 
 A coleção de projetos e a coleção de textos recebem dados serializáveis do servidor e filtram em memória. Seus componentes de apresentação entram no bundle cliente somente quando importados por essas coleções. Na Home, as mesmas apresentações são renderizadas pelo servidor.
 

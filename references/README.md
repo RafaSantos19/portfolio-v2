@@ -126,4 +126,5 @@ landing.love
 *3D Card Effect* - Pode ser interessante para os cards dos projetos
 - https://ui.aceternity.com/components/3d-card-effect
 
-- 
+*Resizable Navbar*
+- https://ui.aceternity.com/components/resizable-navbar

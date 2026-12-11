@@ -132,14 +132,11 @@ const DropdownMenu11 = ({ defaultOpen = false }: Props) => {
   return (
     <div className="flex w-full justify-center px-4">
       <DropdownMenu open={open} onOpenChange={setOpen}>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              variant="outline"
-              className="h-auto min-w-56 cursor-pointer justify-between gap-3 rounded-full py-2 pr-3"
-            />
-          }
-        >
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="outline"
+            className="h-auto min-w-56 cursor-pointer justify-between gap-3 rounded-full py-2 pr-3"
+          >
           <span className="flex items-center gap-2.5">
             <motion.span
               animate={{ rotate: open ? 360 : 0 }}
@@ -170,6 +167,7 @@ const DropdownMenu11 = ({ defaultOpen = false }: Props) => {
           >
             <ChevronsUpDown className="size-4 text-muted-foreground" />
           </motion.span>
+          </Button>
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align="center" sideOffset={10} className="w-80 p-2">

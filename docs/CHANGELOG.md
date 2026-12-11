@@ -2,6 +2,13 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-11 — botões de currículo e contato
+
+- A Hero usa o Download Progress da Shadcn Space para baixar o PDF do currículo com progresso real, cancelamento, estado de conclusão e tentativa novamente em caso de erro. Após receber o arquivo, aguarda 900ms para a animação terminar antes de iniciar o download no navegador. Os textos foram adaptados para português, inglês e espanhol.
+- O CTA de contato usa o With Icon da mesma origem: o ícone desliza no hover e no foco, e o link continua abrindo o e-mail configurado. Movimento reduzido desativa o deslocamento.
+- Corrigida a composição do `DropdownMenuTrigger` no exemplo Language Selector, que bloqueava a checagem de tipos antes desta entrega.
+- Verificação: `npm run typecheck`, ESLint dos arquivos alterados, `npm run build` com 39 páginas geradas e `git diff --check` passaram.
+
 ## 2026-12-11 — alternador de tema e transições entre páginas
 
 - `ThemeSwitch` passou a usar `ThemeTogglerButton` e ícones animados de sol/lua do Animate UI. O componente foi ligado ao `setAppearance` existente, com os modos claro/escuro; cabeçalho e rodapé continuam sincronizados e a preferência permanece em `localStorage`.

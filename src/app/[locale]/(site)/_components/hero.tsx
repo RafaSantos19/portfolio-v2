@@ -2,6 +2,7 @@ import { PageContainer } from "@/components/layout/page-container";
 import { ButtonLink } from "@/components/ui/button-link";
 import { MediaFrame } from "@/components/shared/media-frame";
 import { SocialLinks } from "@/components/shared/social-links";
+import { DownloadProgressButton } from "@/components/shadcn-space/button/download-progress";
 import type { HomeContent } from "@/content/pages/home/types";
 import { localePath, type Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
@@ -32,14 +33,14 @@ export function Hero({ content, locale }: { content: HomeContent; locale: Locale
                 <path d="M7 17 17 7" />
               </svg>
             </ButtonLink>
-            {siteConfig.resume && <ButtonLink className="home__heroButton home__resumeButton" variant="outline" href={siteConfig.resume}>
-              <span>{messages.ui.resume}</span>
-              <svg className="home__downloadIcon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <path d="m7 10 5 5 5-5" />
-                <path d="M12 15V3" />
-              </svg>
-            </ButtonLink>}
+            {siteConfig.resume && <DownloadProgressButton href={siteConfig.resume} labels={{
+              download: messages.ui.resume,
+              preparing: messages.ui.resumePreparing,
+              downloading: messages.ui.resumeDownloading,
+              ready: messages.ui.resumeReady,
+              retry: messages.ui.resumeRetry,
+              cancel: messages.ui.resumeCancel,
+            }} />}
           </div>
           <div className="home__heroMeta">
             <SocialLinks label={messages.ui.socialNavigation} />

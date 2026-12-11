@@ -4,7 +4,7 @@ Atualizado em **2026-12-11**. Estado: quatro páginas principais, sete cases e l
 
 ## Base e rotas
 
-A base usa Next.js 16.4.6 instalado, React 19.3, TypeScript strict, App Router, Tailwind CSS v4 e componentes shadcn/ui locais. Os artigos usam `react-markdown`, `remark-gfm` e `yaml`.
+A base usa Next.js 16.4.6 instalado, React 19.3, TypeScript strict, App Router, Tailwind CSS v4, componentes shadcn/ui locais e Animate UI para interações pontuais. Os artigos usam `react-markdown`, `remark-gfm` e `yaml`.
 
 `src/styles/globals.css` carrega Tailwind pelo PostCSS, mapeia os tokens semânticos para o tema e importa CSS específico para a hero, navbar e corpo dos artigos na camada `components`. Os demais componentes usam classes Tailwind. Não há CSS Modules. `components.json` configura a CLI shadcn/ui; `src/components/ui/button.tsx` contém a primitiva Button e variantes do portfólio. `src/lib/utils.ts` fornece `cn` para compor classes.
 
@@ -12,7 +12,7 @@ A base usa Next.js 16.4.6 instalado, React 19.3, TypeScript strict, App Router, 
 
 A troca de idioma preserva o caminho e usa navegação de documento para reinicializar o idioma e os scripts do root layout em conjunto. A navegação entre páginas do mesmo idioma usa `next/link`.
 
-O layout `(site)` monta cabeçalho, um único `main`, conteúdo da página, contato e rodapé. Cada página compõe as seções necessárias. Não há um componente genérico que tente representar todas as páginas.
+O layout `(site)` monta cabeçalho, um único `main`, conteúdo da página, contato e rodapé. `PageTransition` envolve apenas o conteúdo da rota com efeito `fade`; cabeçalho, contato e rodapé ficam estáveis durante a navegação. Cada página compõe as seções necessárias.
 
 `/[locale]/work/[slug]` apresenta os sete cases em cada idioma a partir de conteúdo TypeScript tipado. `/[locale]/writing/[slug]` lê artigos Markdown publicados; no momento, `reusable-cms` está publicado nos três idiomas. Slugs desconhecidos e artigos não publicados retornam 404.
 
@@ -49,7 +49,7 @@ Hero, assinatura de processo e capacidades continuam locais à Home. A composiç
 
 ## Server e Client Components
 
-Páginas, layouts e seções estáticas são Server Components. Os limites cliente são os controles de aparência/idioma, navegação ativa, o invólucro do cabeçalho que observa o limiar de rolagem, filtros e abas de experiência.
+Páginas, layouts e seções estáticas são Server Components. Os limites cliente são os controles de aparência/idioma, navegação ativa, `ResizableNavbar`, filtros e abas de experiência. `ResizableNavbar` observa o limiar de 100px e anima a largura efetiva com Motion; o conteúdo e as rotas do cabeçalho continuam compostos no servidor.
 
 A coleção de projetos e a coleção de textos recebem dados serializáveis do servidor e filtram em memória. Seus componentes de apresentação entram no bundle cliente somente quando importados por essas coleções. Na Home, as mesmas apresentações são renderizadas pelo servidor.
 
@@ -72,6 +72,8 @@ Para publicar ou alterar conteúdo, siga os guias de [projetos](../src/content/p
 `src/lib/appearance.ts` concentra validação, leitura, escrita e assinatura de mudanças. Tema e paleta são aplicados ao `html`, com persistência em `localStorage`. Um script `beforeInteractive` restaura a preferência antes da hidratação. A indisponibilidade de storage não impede os controles de funcionar.
 
 Cabeçalho e rodapé usam `useSyncExternalStore` e refletem a mesma seleção. Eventos `storage` mantêm abas do navegador sincronizadas. `suppressHydrationWarning` é restrito ao `html`, onde o script pode alterar atributos antes da hidratação.
+
+`ThemeSwitch` usa `ThemeTogglerButton` do Animate UI para animar o ícone. Ele recebe o tema atual e chama `setAppearance`, mantendo os modos claro/escuro, as três paletas e a persistência existentes.
 
 ## Como alterar
 

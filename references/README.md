@@ -110,9 +110,6 @@ landing.love
 
 # https://ui.aceternity.com/components/
 
-*Hover Image Links* - Interessante para projetos
-- https://ui.aceternity.com/interactions/hover-image-links
-
 *Meteor Effect*
 - https://ui.aceternity.com/components/meteors
 
@@ -128,3 +125,17 @@ landing.love
 
 *Resizable Navbar*
 - https://ui.aceternity.com/components/resizable-navbar
+
+*Interactions*
+- https://ui.aceternity.com/interactions/direction-aware-selection
+- https://ui.aceternity.com/interactions/matrix-trail
+- https://ui.aceternity.com/interactions/hover-image-links
+
+---
+
+# https://animate-ui.com/
+site/biblioteca de componentes animados
+
+
+*Transição das páginas*
+- https://animate-ui.com/docs/primitives/animate-ui/page-transition

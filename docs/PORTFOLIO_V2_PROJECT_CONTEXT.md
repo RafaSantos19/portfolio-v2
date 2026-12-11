@@ -839,7 +839,7 @@ CTA
 
 ## 16. Motion Architecture
 
-A implementação atual usa CSS. Motion for React, GSAP e os diretórios abaixo são opções futuras, não dependências instaladas ou arquivos existentes.
+A implementação usa CSS para microinterações e Motion for React para animar a largura da navbar. GSAP e os diretórios de Motion descritos abaixo continuam como opções futuras.
 
 ### Regra geral
 
@@ -1339,6 +1339,38 @@ Usar tokens semânticos em CSS e `data-theme` no elemento `html`, persistido em 
 
 **Consequences:** As três paletas e os temas continuam definidos por variáveis CSS. Novos controles podem usar os componentes locais de `src/components/ui`. A transição de expansão e contração da navbar permanece como pendência visual para revisão posterior.
 
+**Evolução:** DEC-017 registra a integração do Motion na navbar e a resolução dessa pendência.
+
+---
+
+### DEC-017 — Animar a largura efetiva da navbar com Motion
+
+**Date:** 2026-12-11
+
+**Status:** Accepted; atualiza DEC-015 e DEC-016.
+
+**Context:** A regra CSS de largura compacta aplicava o valor final imediatamente e anulava a animação de contração. A expansão animava, mas o comportamento era assimétrico. O componente de referência da Aceternity foi disponibilizado em `src/components/ui`.
+
+**Decision:** Adaptar `ResizableNavbar` para observar o limiar de 100px e animar a largura calculada em pixels com spring do Motion. Preservar o conteúdo, os tokens, as rotas, o menu móvel e a altura do cabeçalho. Usar CSS para superfícies e espaçamento e desativar a animação quando houver preferência por movimento reduzido. O menu móvel aberto ocupa a largura disponível.
+
+**Consequences:** Contração e expansão mostram valores intermediários em desktop e mobile acima de 400px. A largura permanece estável em telas muito estreitas. O componente de demonstração não adiciona logo, cores ou controles genéricos ao portfólio.
+
+**Evolução:** A prévia em desenvolvimento permite a animação da navbar mesmo quando o dispositivo informa movimento reduzido, para que o efeito possa ser avaliado localmente. A versão de produção respeita a preferência do dispositivo.
+
+---
+
+### DEC-018 — Adotar Animate UI no tema e na navegação de páginas
+
+**Date:** 2026-12-11
+
+**Status:** Accepted; complementa DEC-011 e DEC-017.
+
+**Context:** O portfólio já possuía tema persistido e navegação entre páginas no App Router. Os componentes `ThemeTogglerButton` e `PageTransition` foram instalados para acrescentar feedback visual sem alterar o modelo de aparência ou as rotas.
+
+**Decision:** Conectar `ThemeTogglerButton` a `setAppearance` com os modos claro e escuro e manter o controle tanto no cabeçalho quanto no rodapé. Envolver apenas o conteúdo variável da rota em `PageTransition` com efeito `fade`, mantendo cabeçalho, contato e rodapé estáveis. A troca de idioma continua com navegação de documento.
+
+**Consequences:** O tema mantém persistência e sincronização entre controles, com troca animada de ícone. Navegações internas compatíveis com View Transitions recebem um fade curto; sem suporte do navegador, a troca de página continua funcional. Movimento reduzido simplifica os efeitos.
+
 ---
 
 ## 22. Roadmap Técnico
@@ -1397,11 +1429,11 @@ O detalhamento e os critérios de lançamento estão em [ROADMAP.md](ROADMAP.md)
 ### Fase 6 — Motion
 
 - [x] CSS microinteractions;
-- [ ] Motion primitives;
+- [x] Motion primitives na navbar;
 - [ ] Hero reveal;
 - [x] Interactive Signature;
 - [x] Project previews;
-- [ ] Page transitions;
+- [x] Page transitions;
 - [ ] avaliar necessidade real de GSAP.
 
 ### Fase 7 — Quality

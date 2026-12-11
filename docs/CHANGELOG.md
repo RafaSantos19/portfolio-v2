@@ -2,6 +2,19 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-11 — alternador de tema e transições entre páginas
+
+- `ThemeSwitch` passou a usar `ThemeTogglerButton` e ícones animados de sol/lua do Animate UI. O componente foi ligado ao `setAppearance` existente, com os modos claro/escuro; cabeçalho e rodapé continuam sincronizados e a preferência permanece em `localStorage`.
+- `PageTransition` envolve o conteúdo das rotas no layout `(site)` com efeito `fade`. Cabeçalho, contato e rodapé permanecem estáveis; a troca de idioma continua recarregando o documento para atualizar o idioma do layout raiz.
+- Verificação: build com 39 rotas, typecheck e ESLint passaram. No Edge headless em produção, o clique mudou o tema e os dois ícones; a navegação `/pt` → `/pt/work` acionou a View Transition, sem exceções. Em 390px, os controles mantiveram altura de 44px e não houve overflow.
+
+## 2026-12-11 — navbar redimensionável com Motion
+
+- O aviso de movimento reduzido revelou que a preferência do dispositivo desativava a transição também na prévia local. Em desenvolvimento, `MotionConfig` permite pré-visualizar a navbar mesmo com essa preferência ativa; a versão de produção continua respeitando a escolha do dispositivo. No Edge, com movimento reduzido ativo, a prévia mostrou 1136 → 1041 → 886 → 864px e a expansão correspondente, sem avisos; o build de produção aplicou a largura final imediatamente, também sem avisos.
+- O componente instalado da Aceternity foi adaptado como `ResizableNavbar` e ligado ao cabeçalho existente. O cálculo considera a largura disponível, o breakpoint móvel e o menu aberto; Motion anima a largura efetiva com spring, enquanto os tokens e o CSS mantêm a identidade visual.
+- Removida a largura compacta concorrente no CSS que fazia a contração saltar diretamente ao tamanho final. O conteúdo, as rotas, o menu hambúrguer e os controles de aparência permanecem no cabeçalho atual. A dependência de ícones do demo foi removida.
+- Validação no Edge headless com `prefers-reduced-motion: no-preference`: em 1440px, a contração passou de 1136px por 1050px e 890px até 864px; a expansão voltou por 964px até 1136px. Em 768px e 500px também houve valores intermediários. A altura ficou estável e não houve overflow em 1440, 1024, 768, 500, 390 ou 320px; o menu aberto em 500px voltou à largura disponível. Movimento reduzido aplicou a largura final imediatamente. `npm.cmd run build`, `npm.cmd run typecheck` e ESLint dos componentes alterados passaram.
+
 ## 2026-12-11 — migração de estilos para Tailwind e shadcn/ui
 
 - Instalados Tailwind CSS v4 e integração PostCSS; `components.json` configura shadcn/ui. Os tokens e paletas existentes agora alimentam `@theme inline`.

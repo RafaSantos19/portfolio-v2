@@ -16,6 +16,7 @@ Atualizado em **2026-12-11**. As quatro páginas principais, sete cases e a leit
 - [x] Artigos em Markdown com frontmatter, rota de leitura e publicação por idioma.
 - [x] Primeiro artigo `reusable-cms` marcado como publicado nos três idiomas para avaliação local.
 - [x] Migrar CSS Modules para Tailwind CSS v4 e adotar Button do shadcn/ui nos controles.
+- [x] Integrar o alternador de tema e a transição entre páginas do Animate UI.
 
 ## Antes de publicar
 
@@ -50,7 +51,7 @@ Atualizado em **2026-12-11**. As quatro páginas principais, sete cases e a leit
 - [ ] Confirmar a tipografia final e a escolha do tema inicial.
 - [ ] Avaliar se capacidades e princípios precisam de destinos próprios.
 - [ ] Adicionar animações somente quando ajudarem a explicar, orientar ou dar feedback.
-- [ ] Revisitar a transição de expansão e contração da navbar após a migração de estilos.
+- [x] Revisitar a transição de expansão e contração da navbar após a migração de estilos.
 
 ## SEO e observabilidade
 

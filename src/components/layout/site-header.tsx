@@ -5,7 +5,7 @@ import { getMessages } from "@/i18n/messages";
 import { LanguageSwitch } from "./language-switch";
 import { ThemeSwitch } from "./theme-switch";
 import { MobileNavigation, NavigationLinks } from "./navigation-links";
-import { SiteHeaderShell } from "./site-header-shell";
+import { ResizableNavbar } from "@/components/ui/resizable-navbar";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const messages = getMessages(locale);
@@ -13,7 +13,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <>
       <a className="site-header__skip" href="#main">{messages.ui.skipToContent}</a>
-      <SiteHeaderShell>
+      <ResizableNavbar>
         <Link className="site-header__brand" href={localePath(locale)} aria-label={siteConfig.name}>Rafael<span>.</span></Link>
         <NavigationLinks locale={locale} label={messages.ui.mainNavigation} labels={messages.navigation} />
         <div className="site-header__actions">
@@ -28,7 +28,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         <MobileNavigation locale={locale} label={messages.ui.mainNavigation} labels={messages.navigation}
           openLabel={messages.ui.openMenu} closeLabel={messages.ui.closeMenu}
           contact={{ href: contactHref, label: messages.ui.contact }} />
-      </SiteHeaderShell>
+      </ResizableNavbar>
     </>
   );
 }

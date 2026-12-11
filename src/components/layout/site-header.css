@@ -30,7 +30,6 @@
 }
 
 .site-header__inner {
-  --resize-duration: 900ms;
   width: min(100%, 71rem);
   margin-inline: auto;
   display: flex;
@@ -43,17 +42,15 @@
   box-shadow: 0 12px 32px rgb(0 0 0 / 0%);
   backdrop-filter: blur(0);
   transition:
-    width var(--resize-duration) var(--motion-ease-gentle),
-    padding-left var(--resize-duration) var(--motion-ease-gentle),
-    padding-right var(--resize-duration) var(--motion-ease-gentle),
-    background-color var(--resize-duration) var(--motion-ease-gentle),
-    border-color var(--resize-duration) var(--motion-ease-gentle),
-    box-shadow var(--resize-duration) var(--motion-ease-gentle),
-    backdrop-filter var(--resize-duration) var(--motion-ease-gentle);
+    padding-left 900ms var(--motion-ease-gentle),
+    padding-right 900ms var(--motion-ease-gentle),
+    background-color 900ms var(--motion-ease-gentle),
+    border-color 900ms var(--motion-ease-gentle),
+    box-shadow 900ms var(--motion-ease-gentle),
+    backdrop-filter 900ms var(--motion-ease-gentle);
 }
 
 .site-header__compact .site-header__inner {
-  width: min(100%, 54rem);
   padding-inline: var(--space-4) var(--space-2);
   background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);
   border-color: var(--border-strong);
@@ -245,11 +242,9 @@
     gap: var(--space-2);
   }
   .site-header__compact .site-header__inner {
-    width: 90%;
     padding-inline: var(--space-2);
   }
   .site-header__header:has(.site-header__mobileNavOpen) .site-header__inner {
-    width: 100%;
     padding-inline: var(--space-3);
   }
   .site-header__brand {
@@ -304,7 +299,6 @@
 
 @media (max-width: 400px) {
   .site-header__compact .site-header__inner {
-    width: 100%;
     padding-inline: var(--space-3);
   }
 }
@@ -312,5 +306,24 @@
 @media (max-width: 360px) {
   .site-header__brand::before {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__header[data-preview-motion="true"] .site-header__inner {
+    transition:
+      padding-left 900ms var(--motion-ease-gentle),
+      padding-right 900ms var(--motion-ease-gentle),
+      background-color 900ms var(--motion-ease-gentle),
+      border-color 900ms var(--motion-ease-gentle),
+      box-shadow 900ms var(--motion-ease-gentle),
+      backdrop-filter 900ms var(--motion-ease-gentle) !important;
+  }
+
+  .site-header__header[data-preview-motion="true"] .site-header__hoverPill {
+    transition:
+      transform 250ms var(--motion-ease),
+      width 250ms var(--motion-ease),
+      opacity 150ms !important;
   }
 }

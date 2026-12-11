@@ -58,6 +58,7 @@ src/
 ## Documentação
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): responsabilidades, rotas e fluxo de conteúdo.
+- [`docs/COMPONENTS.md`](docs/COMPONENTS.md): origem, estado e dependências dos componentes de terceiros.
 - [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md): tokens, paletas, fontes e regras visuais.
 - [`src/content/README.md`](src/content/README.md): onde editar conteúdo e traduções; há guias próprios para [cases](src/content/projects/README.md) e [artigos](src/content/writing/README.md).
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): pendências para publicação e evolução.

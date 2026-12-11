@@ -25,8 +25,8 @@ export const about = {
     }
   ],
   "experienceTitle": "Minha trajetória",
-  "workLabel": "Trabalho",
-  "educationLabel": "Formação",
+  "workLabel": "Profissional",
+  "educationLabel": "Acadêmica",
   "educationEmpty": "Nenhuma formação cadastrada.",
   "experience": [
     {

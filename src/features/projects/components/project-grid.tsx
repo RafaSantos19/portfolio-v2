@@ -1,12 +1,11 @@
 import type { Locale } from "@/i18n/config";
 import type { Project } from "../types";
 import { ProjectCard } from "./project-card";
-import styles from "./projects.module.css";
 
 export function ProjectGrid({ projects, locale }: { projects: Project[]; locale: Locale }) {
   return (
-    <div className={styles.grid}>
-      {projects.map((project, index) => <div key={project.id} className={project.featured ? styles.wide : undefined}>
+    <div className="grid items-start gap-x-12 gap-y-24 min-[801px]:grid-cols-2 max-[800px]:gap-y-16 min-[801px]:[&>div:nth-child(3):not(.col-span-full)]:mt-16">
+      {projects.map((project, index) => <div key={project.id} className={project.featured ? "col-span-full" : undefined}>
         <ProjectCard project={project} locale={locale} featured={project.featured} imageLoading={index === 0 ? "eager" : "lazy"} />
       </div>)}
     </div>

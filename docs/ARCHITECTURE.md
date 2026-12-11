@@ -1,10 +1,12 @@
 # Arquitetura
 
-Atualizado em **2026-12-02**. Estado: quatro páginas principais, sete cases e leitura de artigos nos três idiomas; conteúdo e design em evolução.
+Atualizado em **2026-12-11**. Estado: quatro páginas principais, sete cases e leitura de artigos nos três idiomas; conteúdo e design em evolução.
 
 ## Base e rotas
 
-A base usa Next.js 16.4.6 instalado, React 19.3, TypeScript strict, App Router e CSS Modules. Os artigos usam `react-markdown`, `remark-gfm` e `yaml`. O shadcn/ui pode ser avaliado quando surgir um componente complexo que justifique sua adoção.
+A base usa Next.js 16.4.6 instalado, React 19.3, TypeScript strict, App Router, Tailwind CSS v4 e componentes shadcn/ui locais. Os artigos usam `react-markdown`, `remark-gfm` e `yaml`.
+
+`src/styles/globals.css` carrega Tailwind pelo PostCSS, mapeia os tokens semânticos para o tema e importa CSS específico para a hero, navbar e corpo dos artigos na camada `components`. Os demais componentes usam classes Tailwind. Não há CSS Modules. `components.json` configura a CLI shadcn/ui; `src/components/ui/button.tsx` contém a primitiva Button e variantes do portfólio. `src/lib/utils.ts` fornece `cn` para compor classes.
 
 `src/app/[locale]/layout.tsx` valida o idioma, declara metadados, carrega as fontes locais e inicializa a aparência. `generateStaticParams` cobre `/pt`, `/en` e `/es`; `/` redireciona para `/pt` em `next.config.ts`.
 
@@ -19,7 +21,7 @@ O layout `(site)` monta cabeçalho, um único `main`, conteúdo da página, cont
 | Camada | Responsabilidade | Exemplos |
 | --- | --- | --- |
 | `app` | Rotas, metadados e composição | Home, Work, About, Writing |
-| `components/ui` | Controles sem conteúdo de negócio | `ButtonLink`, `FilterChips` |
+| `components/ui` | Controles sem conteúdo de negócio | `Button`, `ButtonLink`, `FilterChips` |
 | `components/layout` | Estrutura e preferências globais | `PageContainer`, `SiteHeader`, `SiteFooter` |
 | `components/shared` | Composições usadas por várias páginas | `SectionHeading`, `PageIntro`, `MediaFrame`, `PrincipleList`, `ContactCta`, `SocialLinks` |
 | `features/projects` | Apresentação, filtragem e detalhe dos projetos | `ProjectCard`, `ProjectGrid`, `ProjectCollection`, `ProjectDetail` |
@@ -41,7 +43,7 @@ Hero, assinatura de processo e capacidades continuam locais à Home. A composiç
 | `About.dc.html` | Apresentação com MediaFrame + PrincipleList + ExperienceSection + seção atual |
 | `Writing.dc.html` | PageIntro + ArticleCollection, com ArticleList reutilizada na Home |
 | Navegação, CTA e rodapé repetidos | Layout compartilhado |
-| `shared.css` e estilos inline | Tokens semânticos e CSS Modules |
+| `shared.css` e estilos inline | Tokens semânticos, Tailwind e CSS de animação/prosa |
 | Inputs ocultos de tema/paleta | Controles React e atributos no `html` |
 | Runtime `_runtime/` | Substituído pelo Next.js/React instalado; não é importado |
 
@@ -84,7 +86,7 @@ Cabeçalho e rodapé usam `useSyncExternalStore` e refletem a mesma seleção. E
 | Links, retrato, currículo e stack | `src/config/site.ts` |
 | Paletas e cores | `src/styles/tokens/colors.css` |
 | Composição de uma página | Seu `page.tsx` e componentes locais |
-| Aparência de um componente | Seu CSS Module |
+| Aparência de um componente | Classes Tailwind no TSX; CSS na camada `components` para seletores e animações específicos |
 
 Imagens locais podem ser colocadas em `public/images/` e referenciadas por `{ src: "/images/arquivo.webp", alt: "Descrição objetiva" }`. `MediaFrame` usa `next/image` e exibe uma reserva pontilhada quando não há imagem. URLs externas exigem `images.remotePatterns` em `next.config.ts`.
 

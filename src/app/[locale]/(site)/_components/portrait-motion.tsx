@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, type PointerEvent, type ReactNode } from "react";
-import styles from "./home-sections.module.css";
 
 const motionQuery = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
@@ -43,9 +42,9 @@ export function PortraitMotion({ children, caption }: { children: ReactNode; cap
   }
 
   return (
-    <div className={styles.portrait} onPointerEnter={enter} onPointerMove={move} onPointerLeave={leave} onPointerCancel={leave}>
+    <div className="home__portrait" onPointerEnter={enter} onPointerMove={move} onPointerLeave={leave} onPointerCancel={leave}>
       {children}
-      <p className={styles.caption}>{caption}</p>
+      <p className="home__caption">{caption}</p>
     </div>
   );
 }

@@ -8,7 +8,6 @@ import type { Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { projectCategories, type Project } from "../types";
 import { ProjectGrid } from "./project-grid";
-import styles from "./projects.module.css";
 
 export function ProjectCollection({ projects, locale }: { projects: Project[]; locale: Locale }) {
   const [selected, setSelected] = useState("all");
@@ -20,13 +19,13 @@ export function ProjectCollection({ projects, locale }: { projects: Project[]; l
   ];
   return (
     <>
-      <PageContainer className={styles.filters}>
+      <PageContainer className="pt-8">
         <FilterChips label={messages.ui.filterProjects} options={options} selected={selected} onChange={setSelected} controls="project-results" />
       </PageContainer>
-      <section className={styles.band} aria-label={messages.navigation.work}>
+      <section className="mt-16 bg-secondary py-[clamp(3rem,6vw,6rem)]" aria-label={messages.navigation.work}>
         <PageContainer>
           {projects.some((project) => project.status === "draft") && <PreviewNotice>{messages.ui.projectPreviewNotice}</PreviewNotice>}
-          <p className={styles.srOnly} role="status">{filtered.length} {messages.ui.resultCount}</p>
+          <p className="sr-only" role="status">{filtered.length} {messages.ui.resultCount}</p>
           <div id="project-results">
             {filtered.length ? <ProjectGrid projects={filtered} locale={locale} /> : <p>{messages.ui.noResults}</p>}
           </div>

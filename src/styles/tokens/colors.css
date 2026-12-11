@@ -39,6 +39,7 @@
   --signal-hover: var(--olive-600);
   --signal-soft: var(--olive-100);
   --focus-ring: var(--olive-400);
+  --destructive: #b42318;
   --placeholder-bg: #ddd7cb;
   --placeholder-dot: #aaa397;
   --text-accent: var(--rust-600);
@@ -65,6 +66,7 @@
   --signal-hover: #a4ba91;
   --signal-soft: #283126;
   --focus-ring: #8fa77c;
+  --destructive: #ff6b5f;
   --placeholder-bg: #292c27;
   --placeholder-dot: #4a4e45;
   --text-accent: #df6a2e;

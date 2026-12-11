@@ -6,23 +6,22 @@ import { LanguageSwitch } from "./language-switch";
 import { ThemeSwitch } from "./theme-switch";
 import { MobileNavigation, NavigationLinks } from "./navigation-links";
 import { SiteHeaderShell } from "./site-header-shell";
-import styles from "./site-header.module.css";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const messages = getMessages(locale);
   const contactHref = siteConfig.social.email ? `mailto:${siteConfig.social.email}` : "#contact";
   return (
     <>
-      <a className={styles.skip} href="#main">{messages.ui.skipToContent}</a>
+      <a className="site-header__skip" href="#main">{messages.ui.skipToContent}</a>
       <SiteHeaderShell>
-        <Link className={styles.brand} href={localePath(locale)} aria-label={siteConfig.name}>Rafael<span>.</span></Link>
+        <Link className="site-header__brand" href={localePath(locale)} aria-label={siteConfig.name}>Rafael<span>.</span></Link>
         <NavigationLinks locale={locale} label={messages.ui.mainNavigation} labels={messages.navigation} />
-        <div className={styles.actions}>
-          <div className={styles.appearance}>
+        <div className="site-header__actions">
+          <div className="site-header__appearance">
             <ThemeSwitch compact label={messages.ui.switchTheme} darkLabel={messages.ui.darkTheme} lightLabel={messages.ui.lightTheme} />
             <LanguageSwitch locale={locale} label={messages.ui.switchLanguage} variant="menu" />
           </div>
-          <a className={styles.contact} href={contactHref}>
+          <a className="site-header__contact" href={contactHref}>
             {messages.ui.contact}<span aria-hidden="true">↗</span>
           </a>
         </div>

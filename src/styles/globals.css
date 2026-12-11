@@ -1,9 +1,46 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source("../");
+
 @import "./tokens/colors.css";
 @import "./tokens/typography.css";
 @import "./tokens/spacing.css";
 @import "./tokens/radius.css";
 @import "./tokens/motion.css";
-@import "./reset.css";
+@import "./reset.css" layer(base);
+@import "../features/writing/components/detail/article-prose.css" layer(components);
+@import "../components/layout/site-header.css" layer(components);
+@import "../app/[locale]/(site)/_components/home-sections.css" layer(components);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-surface);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-surface);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--action);
+  --color-primary-foreground: var(--action-text);
+  --color-secondary: var(--bg-section);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--bg-section);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--action-soft);
+  --color-accent-foreground: var(--text-primary);
+  --color-border: var(--border-default);
+  --color-input: var(--border-default);
+  --color-ring: var(--focus-ring);
+  --color-destructive: var(--destructive);
+  --color-surface: var(--bg-surface);
+  --color-surface-strong: var(--bg-surface-strong);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-action-hover: var(--action-hover);
+  --color-signal: var(--signal);
+}
 
 body {
   background: var(--bg-page);

@@ -2,6 +2,20 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-11 — migração de estilos para Tailwind e shadcn/ui
+
+- Instalados Tailwind CSS v4 e integração PostCSS; `components.json` configura shadcn/ui. Os tokens e paletas existentes agora alimentam `@theme inline`.
+- Removidos os 17 CSS Modules. Componentes de conteúdo, projetos, artigos, experiência e controles usam classes Tailwind. A hero, a navbar e a prosa mantêm CSS específico na camada `components` para animações e seletores complexos.
+- A primitiva `Button` do shadcn/ui atende links de ação, filtros, abas, controle de tema e navegação da galeria. Rotas, traduções e conteúdo foram preservados. A animação de expansão/contração da navbar fica para revisão posterior.
+- Verificação: `npm.cmd run build` gerou 39 páginas; `npm.cmd run typecheck`, `npx.cmd eslint src`, `git diff --check` e cinco testes passaram. Os testes exigiram execução fora da sandbox porque `tsx` falhou antes de executá-los com `uv_os_get_passwd`/`ENOMEM` nela. Inspeção no Edge headless por CDP confirmou largura de documento sem overflow em 320px e 390px, com menu móvel visível, nas páginas principais e no case Leaf.ON. Menu móvel, troca de tema e idioma, filtro de projetos e abas responderam às interações. Capturas de Home, Sobre e Projetos em 390px e Home/Projetos no desktop foram conferidas.
+
+## 2026-12-11 — transições da navbar
+
+- Corrigida a oscilação ao redor de 100px de scroll: a redução de altura fazia o navegador ajustar `scrollY` e alternar repetidamente o estado compacto. No Edge, a 104px, a classe mudava entre os estados quando `scrollY` oscilava entre 100 e 101px. A altura agora permanece constante; largura, espaçamento horizontal, superfície, borda, sombra e desfoque animam por 900ms, sem atraso.
+- Os links do desktop recebem uma cápsula de fundo que desliza entre eles no hover e no foco, inspirada no exemplo da Aceternity. O sublinhado continua indicando a página atual. O menu móvel mantém seu comportamento e o movimento reduzido desativa as animações.
+- Validação no Edge headless: a 104px, a classe compacta mudou uma vez e `scrollY` permaneceu estável; o header ficou centralizado, com altura constante e sem overflow nas larguras de 1920, 1440, 1280, 1024, 960, 768, 390 e 360px, além de 401 e 500px. Scroll lento, reversão rápida, hover/foco durante a transição, troca de página, idioma e tema, menu móvel e movimento reduzido foram conferidos. Abaixo de 400px, a largura não diminui para preservar os controles.
+- Verificação final: `npm.cmd run build`, `npm.cmd run typecheck`, `npx.cmd eslint src` e `git diff --check` passaram. Os cinco testes passaram fora da restrição do ambiente; nela, `tsx` falha antes dos testes em `uv_os_get_passwd`/`ENOMEM`. O lint global ainda aponta o `require()` do JavaScript exportado em `Wireframe/_runtime/react-dom.js`, fora de `src`.
+
 ## 2026-12-09 — navbar redimensionável ao rolar
 
 - Adaptado o comportamento da referência Resizable Navbar: depois de 100px de rolagem, o cabeçalho reduz a largura com transição em CSS e recebe sombra e desfoque discretos. A implementação usa um pequeno componente cliente e mantém a navegação, o tema e o idioma visíveis.

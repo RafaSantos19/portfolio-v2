@@ -70,7 +70,7 @@ HTML bruto e JSX não são executados. Links usam a filtragem de protocolos padr
 - `index.ts`: ponto de entrada exclusivo do servidor, apontando para `articles/`.
 - `features/writing/components/detail/markdown-content.tsx`: renderização Markdown/GFM e adaptações de elementos.
 - `features/writing/components/detail/article-detail.tsx`: cabeçalho, data, resumo, corpo e navegação.
-- `features/writing/components/detail/article-detail.module.css`: estilos de leitura usando os tokens do site.
+- `features/writing/components/detail/article-prose.css`: estilos do Markdown na camada `components`, usando os tokens do site.
 - `app/[locale]/(site)/writing/[slug]/page.tsx`: rota, metadados e geração estática das publicações.
 
 `react-markdown` e `remark-gfm` renderizam o conteúdo; `yaml` lê o cabeçalho. Nenhum conteúdo Markdown é enviado como fonte para executar JavaScript no cliente.

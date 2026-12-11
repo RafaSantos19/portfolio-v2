@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import type { ProjectMedia } from "../../types";
 import type { ProjectDetailLabels } from "@/content/projects/details/labels";
-import styles from "./project-detail.module.css";
 
 export function ProjectMediaGallery({ items, labels }: { items: ProjectMedia[]; labels: ProjectDetailLabels }) {
   const [active, setActive] = useState(0);
@@ -19,8 +19,8 @@ export function ProjectMediaGallery({ items, labels }: { items: ProjectMedia[]; 
   }
 
   return (
-    <section className={styles.gallery} aria-label={labels.media}>
-      <div ref={track} id={id} className={styles.track} tabIndex={items.length > 1 ? 0 : undefined}
+    <section className="mb-12" aria-label={labels.media}>
+      <div ref={track} id={id} className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain" tabIndex={items.length > 1 ? 0 : undefined}
         aria-label={labels.media}
         onKeyDown={(event) => {
           if (event.target !== event.currentTarget) return;
@@ -36,8 +36,8 @@ export function ProjectMediaGallery({ items, labels }: { items: ProjectMedia[]; 
             if (video.closest("figure")?.dataset.index !== String(index)) video.pause();
           });
         }}>
-        {items.map((item, index) => <figure key={item.id} className={styles.slide} data-index={index} inert={index !== active}>
-          <div className={styles.media}>
+        {items.map((item, index) => <figure key={item.id} className="min-w-0 basis-full shrink-0 snap-start" data-index={index} inert={index !== active}>
+          <div className="relative aspect-video border border-border bg-secondary [&_video]:h-full [&_video]:w-full [&_video]:object-contain">
             {item.type === "image" ? (
               <Image src={item.src} alt={item.alt} fill loading={index === 0 ? "eager" : "lazy"}
                 sizes="(max-width: 800px) 100vw, 75rem" style={{ objectFit: item.fit ?? "contain" }} />
@@ -48,17 +48,17 @@ export function ProjectMediaGallery({ items, labels }: { items: ProjectMedia[]; 
               </video>
             ) : null}
           </div>
-          {item.caption && <figcaption className={styles.caption}>{item.caption}</figcaption>}
+          {item.caption && <figcaption className="pt-3 text-sm text-muted-foreground">{item.caption}</figcaption>}
         </figure>)}
       </div>
-      {items.length > 1 && <div className={styles.galleryControls}>
-        <button type="button" onClick={() => select(active - 1)} disabled={active === 0} aria-controls={id}>{labels.previous}</button>
-        <div className={styles.pagination}>
-          {items.map((item, index) => <button key={item.id} type="button" onClick={() => select(index)} aria-controls={id}
-            aria-label={`${labels.slide} ${index + 1}`} aria-current={index === active ? "true" : undefined}>{index + 1}</button>)}
+      {items.length > 1 && <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <Button variant="outline" className="min-h-11 min-w-11 rounded-[var(--radius-sm)] bg-surface px-3 py-2" type="button" onClick={() => select(active - 1)} disabled={active === 0} aria-controls={id}>{labels.previous}</Button>
+        <div className="flex flex-wrap gap-2">
+          {items.map((item, index) => <Button variant="outline" className="min-h-11 min-w-11 rounded-[var(--radius-sm)] bg-surface px-3 py-2 aria-current:bg-foreground aria-current:text-background" key={item.id} type="button" onClick={() => select(index)} aria-controls={id}
+            aria-label={`${labels.slide} ${index + 1}`} aria-current={index === active ? "true" : undefined}>{index + 1}</Button>)}
         </div>
-        <button type="button" onClick={() => select(active + 1)} disabled={active === items.length - 1} aria-controls={id}>{labels.next}</button>
-        <span className={styles.srOnly} role="status">{active + 1} / {items.length}</span>
+        <Button variant="outline" className="min-h-11 min-w-11 rounded-[var(--radius-sm)] bg-surface px-3 py-2" type="button" onClick={() => select(active + 1)} disabled={active === items.length - 1} aria-controls={id}>{labels.next}</Button>
+        <span className="sr-only" role="status">{active + 1} / {items.length}</span>
       </div>}
     </section>
   );

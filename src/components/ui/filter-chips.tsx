@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "./controls.module.css";
+import { Button } from "./button";
 
 export type FilterOption = { id: string; label: string; count?: number };
 
@@ -12,12 +12,12 @@ export function FilterChips({ label, options, selected, onChange, controls }: {
   controls: string;
 }) {
   return (
-    <div className={styles.filters} role="group" aria-label={label}>
+    <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
       {options.map((option) => (
-        <button key={option.id} type="button" className={styles.chip}
+        <Button key={option.id} type="button" variant="filter" size="filter"
           aria-pressed={selected === option.id} aria-controls={controls} onClick={() => onChange(option.id)}>
-          {option.label}{option.count !== undefined && <span className={styles.count}> · {option.count.toString().padStart(2, "0")}</span>}
-        </button>
+          {option.label}{option.count !== undefined && <span className="font-mono text-sm"> · {option.count.toString().padStart(2, "0")}</span>}
+        </Button>
       ))}
     </div>
   );

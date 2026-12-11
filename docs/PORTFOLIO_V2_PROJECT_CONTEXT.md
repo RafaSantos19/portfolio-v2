@@ -379,10 +379,11 @@ Tom comercial, porém sem parecer uma landing page de agência.
 
 Direção atual:
 
-- CSS Modules;
+- Tailwind CSS v4 para estilos de componentes;
+- shadcn/ui para primitivas de interação, começando por `Button`;
 - CSS Variables;
 - design tokens;
-- CSS global apenas para foundation/reset/tokens.
+- CSS global para foundation/reset/tokens e estilos específicos de animação, navbar e prosa na camada `components`.
 
 ### Motion
 
@@ -1323,6 +1324,20 @@ Usar tokens semânticos em CSS e `data-theme` no elemento `html`, persistido em 
 **Decision:** Após 100px de rolagem, reduzir a largura do cabeçalho com transição em CSS e aplicar sombra e desfoque discretos. Manter links, tema, idioma e contato visíveis conforme a largura da tela; conservar o menu móvel aberto em largura integral. Usar um pequeno limite cliente para observar o scroll, sem adicionar Motion, Tailwind ou a implementação visual da biblioteca.
 
 **Consequences:** O comportamento funciona com os tokens e as paletas existentes. Em telas muito estreitas, a largura não diminui para evitar compressão dos controles. A preferência por movimento reduzido elimina a transição.
+
+---
+
+### DEC-016 — Migrar estilos para Tailwind CSS v4 e shadcn/ui
+
+**Date:** 2026-12-11
+
+**Status:** Accepted; atualiza DEC-009 e a implementação de DEC-015.
+
+**Context:** Os 17 CSS Modules fragmentavam a manutenção visual. A migração permite reutilizar utilitários e adicionar primitivas shadcn/ui sem substituir as paletas ou o conteúdo do portfólio.
+
+**Decision:** Usar Tailwind CSS v4 com PostCSS e mapear os tokens semânticos existentes em `@theme inline`. Manter classes utilitárias nos componentes; usar CSS na camada `components` para a hero, navbar e prosa, onde há seletores ou animações específicos. Configurar a CLI shadcn/ui em `components.json` e adotar sua primitiva `Button` nos links de ação, filtros, abas, tema e galeria. Remover todos os CSS Modules.
+
+**Consequences:** As três paletas e os temas continuam definidos por variáveis CSS. Novos controles podem usar os componentes locais de `src/components/ui`. A transição de expansão e contração da navbar permanece como pendência visual para revisão posterior.
 
 ---
 

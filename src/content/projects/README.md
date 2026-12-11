@@ -15,7 +15,7 @@ Todos os sete projetos têm uma página nos três idiomas. O status `published` 
 
 Título e participação → mídia → stack e links → descrição → seções do case → retorno aos projetos.
 
-`ProjectDetail` compõe `ProjectMediaGallery`, `ProjectResources` e `ProjectStory`. Somente a galeria usa JavaScript de cliente. O restante é renderizado no servidor. Os estilos usam CSS Modules e os tokens existentes.
+`ProjectDetail` compõe `ProjectMediaGallery`, `ProjectResources` e `ProjectStory`. Somente a galeria usa JavaScript de cliente. O restante é renderizado no servidor. Os componentes usam Tailwind e os tokens existentes; os controles da galeria usam `Button` do shadcn/ui.
 
 ## Editar um case
 

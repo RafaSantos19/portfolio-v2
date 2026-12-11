@@ -11,7 +11,6 @@ import { ArticleList } from "@/features/writing/components/article-list";
 import { isLocale, localePath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { Hero } from "./_components/hero";
-import styles from "./_components/home-sections.module.css";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -26,7 +25,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <Hero content={content} locale={locale} />
-      <section className={styles.work} aria-labelledby="work-title">
+      <section className="home__work" aria-labelledby="work-title">
         <PageContainer>
           <SectionHeading title={content.workTitle} id="work-title" link={{ href: localePath(locale, "/work"), label: messages.ui.viewAll }} />
           {projects.some((project) => project.status === "draft") && <PreviewNotice>{messages.ui.projectPreviewNotice}</PreviewNotice>}
@@ -34,7 +33,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </PageContainer>
       </section>
       <ExperienceSection locale={locale} />
-      {articles.length > 0 && <PageContainer className={styles.section}>
+      {articles.length > 0 && <PageContainer className="home__section">
         <section aria-labelledby="writing-title">
           <SectionHeading title={content.writingTitle} id="writing-title" link={{ href: localePath(locale, "/writing"), label: messages.ui.viewAll }} />
           <ArticleList articles={articles} locale={locale} />

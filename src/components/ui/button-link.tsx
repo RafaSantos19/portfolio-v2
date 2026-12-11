@@ -1,9 +1,12 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import styles from "./controls.module.css";
+import { Button } from "./button";
 
 type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: "primary" | "outline" | "accent" };
 
 export function ButtonLink({ variant = "primary", className = "", ...props }: ButtonLinkProps) {
-  return <Link className={`${styles.button} ${styles[variant]} ${className}`} {...props} />;
+  const buttonVariant = variant === "outline" ? "portfolioOutline" : variant === "accent" ? "portfolioAccent" : "portfolio";
+  return <Button asChild variant={buttonVariant} size="portfolio" className={className}>
+    <Link {...props} />
+  </Button>;
 }

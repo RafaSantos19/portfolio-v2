@@ -1,6 +1,6 @@
 # Roadmap
 
-Atualizado em **2026-12-02**. As quatro páginas principais, sete cases e a leitura de artigos estão implementados em português, inglês e espanhol. A revisão para lançamento público ainda depende das etapas abaixo.
+Atualizado em **2026-12-11**. As quatro páginas principais, sete cases e a leitura de artigos estão implementados em português, inglês e espanhol. A revisão para lançamento público ainda depende das etapas abaixo.
 
 ## Implementado
 
@@ -15,6 +15,7 @@ Atualizado em **2026-12-02**. As quatro páginas principais, sete cases e a leit
 - [x] Sete cases locais com páginas próprias e mídia opcional.
 - [x] Artigos em Markdown com frontmatter, rota de leitura e publicação por idioma.
 - [x] Primeiro artigo `reusable-cms` marcado como publicado nos três idiomas para avaliação local.
+- [x] Migrar CSS Modules para Tailwind CSS v4 e adotar Button do shadcn/ui nos controles.
 
 ## Antes de publicar
 
@@ -49,7 +50,7 @@ Atualizado em **2026-12-02**. As quatro páginas principais, sete cases e a leit
 - [ ] Confirmar a tipografia final e a escolha do tema inicial.
 - [ ] Avaliar se capacidades e princípios precisam de destinos próprios.
 - [ ] Adicionar animações somente quando ajudarem a explicar, orientar ou dar feedback.
-- [ ] Avaliar shadcn/ui apenas se novos padrões de interação justificarem uma biblioteca.
+- [ ] Revisitar a transição de expansão e contração da navbar após a migração de estilos.
 
 ## SEO e observabilidade
 

@@ -8,7 +8,6 @@ import type { Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { articleCategories, type Article } from "../types";
 import { ArticleList } from "./article-list";
-import styles from "./writing.module.css";
 
 export function ArticleCollection({ articles, locale }: { articles: Extract<Article, { status: "published" }>[]; locale: Locale }) {
   const [selected, setSelected] = useState("all");
@@ -21,13 +20,13 @@ export function ArticleCollection({ articles, locale }: { articles: Extract<Arti
     { id: "all", label: messages.ui.all, count: articles.length },
     ...articleCategories.map((id) => ({ id, label: messages.articleCategories[id], count: articles.filter((article) => article.categories.includes(id)).length })),
   ];
-  if (!articles.length) return <PageContainer className={styles.collection}><p>{messages.ui.writingEmpty}</p></PageContainer>;
+  if (!articles.length) return <PageContainer className="pt-8"><p>{messages.ui.writingEmpty}</p></PageContainer>;
   return (
-    <PageContainer className={styles.collection}>
+    <PageContainer className="pt-8">
       <FilterChips label={messages.ui.filterArticles} options={options} selected={selected} onChange={setSelected} controls="article-results" />
-      <div className={styles.results} id="article-results">
-        <p className={styles.srOnly} role="status">{filtered.length} {messages.ui.resultCount}</p>
-        {years.map((year) => <section key={year} className={styles.group} aria-label={year}>
+      <div className="pt-16" id="article-results">
+        <p className="sr-only" role="status">{filtered.length} {messages.ui.resultCount}</p>
+        {years.map((year) => <section key={year} className="[&+&]:mt-16" aria-label={year}>
           <SectionHeading title={year} />
           <ArticleList articles={published.filter((article) => article.publishedAt.startsWith(year))} locale={locale} />
         </section>)}

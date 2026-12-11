@@ -7,7 +7,6 @@ import { getMessages } from "@/i18n/messages";
 import { ProjectMediaGallery } from "./project-media-gallery";
 import { ProjectResources } from "./project-resources";
 import { ProjectStory } from "./project-story";
-import styles from "./project-detail.module.css";
 
 type ProjectDetailContent = NonNullable<ReturnType<typeof getProjectDetail>>;
 
@@ -16,13 +15,13 @@ export function ProjectDetail({ detail, locale }: { detail: ProjectDetailContent
   const labels = getProjectDetailLabels(locale);
   const messages = getMessages(locale);
   return (
-    <PageContainer className={styles.page}>
+    <PageContainer className="pt-[var(--section-space)]">
       <article>
-        <header className={styles.header}>
-          <Link className={styles.back} href={localePath(locale, "/work")}>{labels.back}</Link>
-          <p className={styles.category}>{messages.projectCategories[project.category]}</p>
-          <h1>{project.title}</h1>
-          <dl className={styles.facts}>
+        <header className="mb-8 max-w-[60rem] min-[801px]:mb-12">
+          <Link className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-[.25em] hover:text-foreground" href={localePath(locale, "/work")}>{labels.back}</Link>
+          <p className="mt-8 font-mono text-sm text-[var(--text-accent)] uppercase">{messages.projectCategories[project.category]}</p>
+          <h1 className="mt-4 mb-6 text-[length:var(--display-lg)] leading-[1.05] font-semibold tracking-[-.05em] [overflow-wrap:anywhere]">{project.title}</h1>
+          <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6 [&_dt]:text-sm [&_dt]:text-muted-foreground [&_dd]:mt-2">
             <div><dt>{messages.ui.organization}</dt><dd>{project.organization}</dd></div>
             <div><dt>{labels.role}</dt><dd>{project.role}</dd></div>
             <div><dt>{labels.context}</dt><dd>{messages.projectCategories[project.category]}</dd></div>
@@ -31,7 +30,7 @@ export function ProjectDetail({ detail, locale }: { detail: ProjectDetailContent
         <ProjectMediaGallery items={media} labels={labels} />
         <ProjectResources stack={project.stack} links={links} labels={labels} />
         <ProjectStory sections={sections} introduction={{ title: labels.description, text: project.description }} />
-        <Link className={styles.back} href={localePath(locale, "/work")}>{labels.back}</Link>
+        <Link className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-[.25em] hover:text-foreground" href={localePath(locale, "/work")}>{labels.back}</Link>
       </article>
     </PageContainer>
   );

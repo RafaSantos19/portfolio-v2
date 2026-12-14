@@ -1,6 +1,10 @@
 import type { HomeContent } from "./types";
 
 export const home = {
+  "experienceIntro": {
+    "smul": "Atuo no desenvolvimento de sistemas internos para a Prefeitura, do levantamento de requisitos à implementação de ferramentas para servidores.",
+    "transuniao": "Combinei suporte aos usuários e operação de ambientes de TI com a organização de ativos e o planejamento de automações."
+  },
   "introduction": "Olá, eu sou Rafael.",
   "headline": "Desenvolvo aplicações web",
   "headlineMuted": "e",

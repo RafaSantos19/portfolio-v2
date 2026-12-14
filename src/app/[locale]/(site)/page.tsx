@@ -29,10 +29,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <PageContainer>
           <SectionHeading title={content.workTitle} id="work-title" link={{ href: localePath(locale, "/work"), label: messages.ui.viewAll }} />
           {projects.some((project) => project.status === "draft") && <PreviewNotice>{messages.ui.projectPreviewNotice}</PreviewNotice>}
-          <ProjectGrid projects={projects} locale={locale} />
+          <ProjectGrid projects={projects} locale={locale} home />
         </PageContainer>
       </section>
-      <ExperienceSection locale={locale} />
+      <ExperienceSection locale={locale} home />
       {articles.length > 0 && <PageContainer className="home__section">
         <section aria-labelledby="writing-title">
           <SectionHeading title={content.writingTitle} id="writing-title" link={{ href: localePath(locale, "/writing"), label: messages.ui.viewAll }} />

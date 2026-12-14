@@ -2,6 +2,12 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-14 — ajustes da Home
+
+- A trajetória na Home ganhou introduções factuais para as duas experiências profissionais, logo da ETEC na formação e hovers discretos nos tópicos e nas abas. A página Sobre conserva sua apresentação anterior.
+- As imagens existentes em Projetos Selecionados agora levam ao respectivo case e recebem transição de escala, borda e sombra no hover ou foco. O link de código no GitHub foi removido apenas dos cards da Home; permanece na listagem de projetos.
+- Validação: typecheck, ESLint dos arquivos alterados, `git diff --check` e build com 39 páginas passaram.
+
 ## 2026-12-11 — botões de currículo e contato
 
 - A Hero usa o Download Progress da Shadcn Space para baixar o PDF do currículo com progresso real, cancelamento, estado de conclusão e tentativa novamente em caso de erro. Após receber o arquivo, aguarda 900ms para a animação terminar antes de iniciar o download no navegador. Os textos foram adaptados para português, inglês e espanhol.

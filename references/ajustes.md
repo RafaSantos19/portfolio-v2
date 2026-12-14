@@ -9,13 +9,35 @@
 
 # Específicos
 
-- Ajustar a Navbar, deixa-la mais limpa e ajustar a questão dos idiomas.
+- IMplementar o componente lenguage-selector na navbar como teste
 
 - Home:
     - Minha trajetória:
-        - Trocar os botões para "Profissional" e "Acadêmico".
+        - Trocar os botões para "Profissional" e "Acadêmico". (feito)
         - Enriquecer mais o conteúdo (Principalmente nas exp profissionais).
-        - Adicionar a Logo da ETEC em formação acadêmico.
-        - Pequeno hover nos bullet points.
+        - Adicionar a Logo da ETEC em formação acadêmico. (feito)
+        - Pequeno hover nos bullet points. (feito)
+        - Melhorar o Hover dos botões para "Profissional" e "Acadêmico". (feito)
+    - Projetos Selecionados:
+        - Adicionar interatividade nas imagens (Hover, transition, etc). (feito)
+        - Fazer as imagens serem clicaveis. (feito)
+        - Remover o botão no final da seção "Ver código no github". (feito)
+
+- Melhorar o design do footer
+- Melhorar o Header da página (Fonte, Frase de efeito, backgound, etc)
+- Colocar os Icones de Linkedin, Email, Github (feito)
+
+- Projetos:
+    - Fazer as imagens clicaveis (feito)
+    - Adicionar interatividade nas imagens (feito)
+    - Revisar e atualizar as descrições dos projetos (Eu)
+    - Organizar os arquivos MD de contexto dos projetos (Eu)
+    - Organizar Links, Mídias e Documentos relacionados aos projetos (Eu)
+    - Melhorar o Header dessa página (Depois)
+
+- Sobre:
+    - Moldura interativa na minha foto
+
+- Blog/Textos
 
 # Testes Visuais

@@ -6,11 +6,10 @@ export const home = {
     "transuniao": "I combined user support and IT operations with asset management and planning automation work."
   },
   "introduction": "Hi, I'm Rafael.",
-  "headline": "I develop web applications",
-  "headlineMuted": "and",
-  "headlineAccent": "internal systems",
-  "headlinePunctuation": ".",
-  "summary": "Full Stack Developer with a backend focus. I work with TypeScript, Node.js, NestJS and React, from requirements gathering to implementation.",
+  "headline": "I build",
+  "headlineAccent": "APIs and full-stack web applications.",
+  "summary": "Full Stack Developer. Working with TypeScript, Node.js, NestJS, PostgreSQL, and Next.js, from database design to user interface.",
+  "coordinates": "23°30'13\" S, 46°23'11\" W · São Paulo",
   "processTitle": "How I work",
   "processDescription": "Understand the process, structure the solution and build with clarity.",
   "process": [

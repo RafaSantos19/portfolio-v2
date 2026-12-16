@@ -37,6 +37,9 @@
 
 - Sobre:
     - Moldura interativa na minha foto
+    - Melhorar a Headline (tanto o texto quanto o efeito)
+    - Revisar e ajustar o Texto
+    - Ajustar a seção de como eu trabalho, mudando a forma de apresentação (algo mais gráfico e minimamente interativo) além da coesão com meu nível profissional 
 
 - Blog/Textos
 

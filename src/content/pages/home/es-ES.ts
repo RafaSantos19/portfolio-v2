@@ -6,11 +6,10 @@ export const home = {
     "transuniao": "Combiné el soporte a usuarios y la operación de entornos de TI con la gestión de activos y la planificación de automatizaciones."
   },
   "introduction": "Hola, soy Rafael.",
-  "headline": "Desarrollo aplicaciones web",
-  "headlineMuted": "y",
-  "headlineAccent": "sistemas internos",
-  "headlinePunctuation": ".",
-  "summary": "Desarrollador Full Stack con enfoque en backend. Trabajo con TypeScript, Node.js, NestJS y React, desde el análisis de requisitos hasta la implementación.",
+  "headline": "Desarrollo",
+  "headlineAccent": "APIs y aplicaciones web completas.",
+  "summary": "Desarrollador Full Stack. Trabajo con TypeScript, Node.js, NestJS, PostgreSQL y Next.js, desde la estructuración de la base de datos hasta la interfaz.",
+  "coordinates": "23°30'13\" S, 46°23'11\" W · São Paulo",
   "processTitle": "Cómo trabajo",
   "processDescription": "Entender el proceso, organizar la solución y construir con claridad.",
   "process": [

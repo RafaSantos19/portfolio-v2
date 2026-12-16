@@ -5,7 +5,7 @@ import { useRef, type PointerEvent, type ReactNode } from "react";
 const motionQuery = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
 function resetPosition(element: HTMLDivElement) {
-  for (const name of ["--portrait-x", "--portrait-y", "--frame-x", "--frame-y", "--badge-x", "--badge-y"]) {
+  for (const name of ["--portrait-x", "--portrait-y", "--frame-x", "--frame-y"]) {
     element.style.setProperty(name, "0px");
   }
 }
@@ -31,8 +31,6 @@ export function PortraitMotion({ children, caption }: { children: ReactNode; cap
     element.style.setProperty("--portrait-y", `${(y * 8).toFixed(2)}px`);
     element.style.setProperty("--frame-x", `${(-x * 12).toFixed(2)}px`);
     element.style.setProperty("--frame-y", `${(-y * 12).toFixed(2)}px`);
-    element.style.setProperty("--badge-x", `${(x * 6).toFixed(2)}px`);
-    element.style.setProperty("--badge-y", `${(y * 6).toFixed(2)}px`);
   }
 
   function leave(event: PointerEvent<HTMLDivElement>) {

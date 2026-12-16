@@ -2,6 +2,12 @@
 
 Este arquivo registra entregas relevantes e sua validação. Datas usam o calendário do projeto em São Paulo. O histórico Git complementa os detalhes por arquivo.
 
+## 2026-12-16 — Hero compacta com Encrypted Text
+
+- A Hero da Home ganhou apresentação mais concisa, texto em PT/EN/ES, fotografia menor e remoção do badge e das linhas de status. O título mantém um único `h1` e anima apenas a expressão após a parte estática.
+- `EncryptedText` usa texto estável no HTML inicial, revela uma vez na entrada da página e permanece estático com movimento reduzido. A revelação foi ajustada para 36ms por caractere, sem repetição no hover. A largura das letras e a quebra por palavras ficam estáveis durante o efeito.
+- Verificação: lint dos arquivos alterados, typecheck e build com 39 páginas passaram. `/pt`, `/en` e `/es` responderam 200 com os títulos finais e sem o badge antigo.
+
 ## 2026-12-14 — ajustes da Home
 
 - A trajetória na Home ganhou introduções factuais para as duas experiências profissionais, logo da ETEC na formação e hovers discretos nos tópicos e nas abas. A página Sobre conserva sua apresentação anterior.

@@ -2,10 +2,9 @@ export type HomeContent = {
   experienceIntro: { smul: string; transuniao: string };
   introduction: string;
   headline: string;
-  headlineMuted: string;
   headlineAccent: string;
-  headlinePunctuation: string;
   summary: string;
+  coordinates: string;
   processTitle: string;
   processDescription: string;
   process: { title: string; detail: string }[];

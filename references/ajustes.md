@@ -9,7 +9,8 @@
 
 # Específicos
 
-- IMplementar o componente lenguage-selector na navbar como teste
+- Implementar o componente lenguage-selector na navbar como teste
+- Implementar o i18n e fazer com que a página não recarregue ao trocar de idioma, além de fazer a identificação da idioma pelo browser do visitante
 
 - Home:
     - Minha trajetória:
@@ -24,7 +25,7 @@
         - Remover o botão no final da seção "Ver código no github". (feito)
 
 - Melhorar o design do footer
-- Melhorar o Header da página (Fonte, Frase de efeito, backgound, etc)
+- Melhorar o Header da página (Fonte, Frase de efeito, backgound, etc) (Feito)
 - Colocar os Icones de Linkedin, Email, Github (feito)
 
 - Projetos:

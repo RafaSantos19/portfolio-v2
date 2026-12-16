@@ -35,6 +35,7 @@ export const about = {
       "organization": "Municipal Department of Urban Planning and Licensing · São Paulo",
       "role": "Full Stack Developer Intern",
       "description": "Internal systems development with TypeScript, Node.js and NestJS. Reports and emails in SISAR; lead developer of the CMS foundation with Payload and Next.js; contributions to the intranet and the React and Storybook component library.",
+      "intro": "I build internal systems for the city government, from requirements gathering to implementing tools for staff.",
       "logo": {
         "src": "/smulsp_logo.jpeg",
         "alt": ""
@@ -52,6 +53,7 @@ export const about = {
       "organization": "TransUnião Transportes S/A",
       "role": "IT Assistant",
       "description": "On-site and remote L1/L2 support, Windows and Linux environments, networks, digital certificates and corporate email. Asset inventory with OCS Inventory and a pilot automation project with n8n and external APIs on Linux.",
+      "intro": "I combined user support and IT operations with asset management and planning automation work.",
       "logo": {
         "src": "/trs-logo.jpg",
         "alt": ""
@@ -80,7 +82,8 @@ export const about = {
       "period": "Feb 2020 — Dec 2022",
       "organization": "ETEC de Itaquaquecetuba",
       "role": "Technical Diploma in Systems Analysis and Development",
-      "description": "Technical program completed in December 2022."
+      "description": "Technical program completed in December 2022.",
+      "logo": { "src": "/etec-itaqua.jpeg", "alt": "" }
     }
   ],
   "nowTitle": "Right now",

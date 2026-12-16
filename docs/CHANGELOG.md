@@ -10,7 +10,7 @@ Este arquivo registra entregas relevantes e sua validação. Datas usam o calend
 
 ## 2026-12-14 — ajustes da Home
 
-- A trajetória na Home ganhou introduções factuais para as duas experiências profissionais, logo da ETEC na formação e hovers discretos nos tópicos e nas abas. A página Sobre conserva sua apresentação anterior.
+- A trajetória compartilhada pela Home e pela página Sobre usa introduções factuais para as duas experiências profissionais, logo da ETEC na formação e hovers discretos nos tópicos e nas abas.
 - As imagens existentes em Projetos Selecionados agora levam ao respectivo case e recebem transição de escala, borda e sombra no hover ou foco. O link de código no GitHub foi removido apenas dos cards da Home; permanece na listagem de projetos.
 - Validação: typecheck, ESLint dos arquivos alterados, `git diff --check` e build com 39 páginas passaram.
 

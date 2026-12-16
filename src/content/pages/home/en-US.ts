@@ -1,10 +1,6 @@
 import type { HomeContent } from "./types";
 
 export const home = {
-  "experienceIntro": {
-    "smul": "I build internal systems for the city government, from requirements gathering to implementing tools for staff.",
-    "transuniao": "I combined user support and IT operations with asset management and planning automation work."
-  },
   "introduction": "Hi, I'm Rafael.",
   "headline": "I build",
   "headlineAccent": "APIs and full-stack web applications.",

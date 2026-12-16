@@ -35,6 +35,7 @@ export const about = {
       "organization": "Secretaria Municipal de Urbanismo e Licenciamento · PMSP",
       "role": "Estagiário em Desenvolvimento Full Stack",
       "description": "Desenvolvimento de sistemas internos com TypeScript, Node.js e NestJS. Relatórios e e-mails no SISAR; principal desenvolvedor da base de CMS com Payload e Next.js; participação na intranet e na biblioteca de componentes com React e Storybook.",
+      "intro": "Atuo no desenvolvimento de sistemas internos para a Prefeitura, do levantamento de requisitos à implementação de ferramentas para servidores.",
       "logo": {
         "src": "/smulsp_logo.jpeg",
         "alt": ""
@@ -52,6 +53,7 @@ export const about = {
       "organization": "TransUnião Transportes S/A",
       "role": "Assistente de TI",
       "description": "Suporte N1/N2 presencial e remoto, manutenção de ambientes Windows e Linux, redes, certificados digitais e e-mail corporativo. Controle de ativos com OCS Inventory e projeto piloto de automação com n8n e APIs externas em Linux.",
+      "intro": "Combinei suporte aos usuários e operação de ambientes de TI com a organização de ativos e o planejamento de automações.",
       "logo": {
         "src": "/trs-logo.jpg",
         "alt": ""
@@ -80,7 +82,8 @@ export const about = {
       "period": "Fev 2020 — Dez 2022",
       "organization": "ETEC de Itaquaquecetuba",
       "role": "Técnico em Análise e Desenvolvimento de Sistemas",
-      "description": "Formação técnica concluída em dezembro de 2022."
+      "description": "Formação técnica concluída em dezembro de 2022.",
+      "logo": { "src": "/etec-itaqua.jpeg", "alt": "" }
     }
   ],
   "nowTitle": "Neste momento",

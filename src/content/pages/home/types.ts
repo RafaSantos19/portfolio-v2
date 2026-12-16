@@ -1,5 +1,4 @@
 export type HomeContent = {
-  experienceIntro: { smul: string; transuniao: string };
   introduction: string;
   headline: string;
   headlineAccent: string;

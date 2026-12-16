@@ -32,7 +32,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <ProjectGrid projects={projects} locale={locale} home />
         </PageContainer>
       </section>
-      <ExperienceSection locale={locale} home />
+      <ExperienceSection locale={locale} />
       {articles.length > 0 && <PageContainer className="home__section">
         <section aria-labelledby="writing-title">
           <SectionHeading title={content.writingTitle} id="writing-title" link={{ href: localePath(locale, "/writing"), label: messages.ui.viewAll }} />

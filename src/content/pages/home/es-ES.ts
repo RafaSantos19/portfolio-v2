@@ -1,10 +1,6 @@
 import type { HomeContent } from "./types";
 
 export const home = {
-  "experienceIntro": {
-    "smul": "Desarrollo sistemas internos para la administración municipal, desde el análisis de requisitos hasta la implementación de herramientas para el personal.",
-    "transuniao": "Combiné el soporte a usuarios y la operación de entornos de TI con la gestión de activos y la planificación de automatizaciones."
-  },
   "introduction": "Hola, soy Rafael.",
   "headline": "Desarrollo",
   "headlineAccent": "APIs y aplicaciones web completas.",

@@ -35,6 +35,7 @@ export const about = {
       "organization": "Secretaría Municipal de Urbanismo y Licencias · São Paulo",
       "role": "Becario de Desarrollo Full Stack",
       "description": "Desarrollo de sistemas internos con TypeScript, Node.js y NestJS. Informes y correos en SISAR; desarrollador principal de la base de CMS con Payload y Next.js; participación en la intranet y en la biblioteca de componentes con React y Storybook.",
+      "intro": "Desarrollo sistemas internos para la administración municipal, desde el análisis de requisitos hasta la implementación de herramientas para el personal.",
       "logo": {
         "src": "/smulsp_logo.jpeg",
         "alt": ""
@@ -52,6 +53,7 @@ export const about = {
       "organization": "TransUnião Transportes S/A",
       "role": "Asistente de TI",
       "description": "Soporte N1/N2 presencial y remoto, entornos Windows y Linux, redes, certificados digitales y correo corporativo. Inventario con OCS Inventory y proyecto piloto de automatización con n8n y APIs externas en Linux.",
+      "intro": "Combiné el soporte a usuarios y la operación de entornos de TI con la gestión de activos y la planificación de automatizaciones.",
       "logo": {
         "src": "/trs-logo.jpg",
         "alt": ""
@@ -80,7 +82,8 @@ export const about = {
       "period": "Feb 2020 — Dic 2022",
       "organization": "ETEC de Itaquaquecetuba",
       "role": "Técnico en Análisis y Desarrollo de Sistemas",
-      "description": "Formación técnica finalizada en diciembre de 2022."
+      "description": "Formación técnica finalizada en diciembre de 2022.",
+      "logo": { "src": "/etec-itaqua.jpeg", "alt": "" }
     }
   ],
   "nowTitle": "Actualmente",

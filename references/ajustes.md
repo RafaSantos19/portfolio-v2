@@ -11,6 +11,7 @@
 
 - Implementar o componente lenguage-selector na navbar como teste
 - Implementar o i18n e fazer com que a página não recarregue ao trocar de idioma, além de fazer a identificação da idioma pelo browser do visitante
+- Definir a paleta de cores definitiva
 
 - Home:
     - Minha trajetória:
@@ -40,7 +41,10 @@
     - Moldura interativa na minha foto
     - Melhorar a Headline (tanto o texto quanto o efeito)
     - Revisar e ajustar o Texto
-    - Ajustar a seção de como eu trabalho, mudando a forma de apresentação (algo mais gráfico e minimamente interativo) além da coesão com meu nível profissional 
+    - Ajustar a seção de como eu trabalho, mudando a forma de apresentação (algo mais gráfico e minimamente interativo) além da coesão com meu nível profissional
+
+- CTA:
+    - Ajustar o texto desse componente "Entre em contato para conversar sobre oportunidades em desenvolvimento backend e Full Stack, projetos e colaboração."
 
 - Blog/Textos
 

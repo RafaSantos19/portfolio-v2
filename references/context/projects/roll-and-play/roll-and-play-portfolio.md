@@ -1,7 +1,8 @@
 # Roll & Play
 
 **Categoria:** Aplicação web colaborativa · Projeto acadêmico em equipe  
-**Ano:** 2025 — 4º semestre de Desenvolvimento de Software Multiplataforma, Fatec Zona Leste
+**Ano:** 2025 — 4º semestre de Desenvolvimento de Software Multiplataforma, Fatec Zona Leste  
+**Vídeo:**
 
 ## Descrição
 
@@ -39,5 +40,9 @@ A complexidade e a fragmentação das ferramentas de RPG digital dificultam a or
 ## Participação
 
 Integrante da equipe de desenvolvimento de quatro estudantes, responsável coletivamente pelo projeto interdisciplinar.
+
+## Links
+
+<!-- Adicione aqui links de documentação, repositórios, demonstrações e outras referências. -->
 
 <!-- Nota editorial: os documentos comprovam a especificação, a pesquisa de UX e o planejamento, mas não confirmam a implementação final de cada funcionalidade, a contribuição técnica individual, resultados mensurados ou links de demonstração. Validar esses pontos antes da publicação. -->

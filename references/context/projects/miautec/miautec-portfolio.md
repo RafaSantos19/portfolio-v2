@@ -1,6 +1,7 @@
 # MiauTec
 
-**Projeto acadêmico | Fatec Zona Leste | 2023**
+**Projeto acadêmico | Fatec Zona Leste | 2023**  
+**Vídeo:**
 
 Plataforma web concebida para incentivar a **adoção responsável de animais** e facilitar a divulgação de doações e cuidados com os gatos acolhidos pela comunidade da Fatec Zona Leste.
 
@@ -23,3 +24,7 @@ O projeto surgiu da necessidade de dar mais visibilidade aos animais sem lar pre
 ## Participação no projeto
 
 Integrante da equipe acadêmica responsável pelo planejamento e pela documentação da solução, incluindo **visão do produto, requisitos funcionais e não funcionais e especificação de sete casos de uso**.
+
+## Links
+
+<!-- Adicione aqui links de documentação, repositórios, demonstrações e outras referências. -->

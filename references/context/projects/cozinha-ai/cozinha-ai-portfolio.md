@@ -3,7 +3,8 @@
 **Categoria:** Aplicativo mobile · Inteligência artificial · Back-end  
 **Ano:** 2025  
 **Contexto:** Projeto interdisciplinar do 5º semestre — Fatec Zona Leste  
-**Minha atuação:** Engenharia de Software e Desenvolvimento Back-end
+**Minha atuação:** Engenharia de Software e Desenvolvimento Back-end  
+**Vídeo:**
 
 ## Descrição curta
 

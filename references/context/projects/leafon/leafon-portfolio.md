@@ -3,7 +3,8 @@
 **Categoria:** IoT · Desenvolvimento multiplataforma · Back-end  
 **Ano:** 2026  
 **Contexto:** Projeto interdisciplinar — 6º semestre de Desenvolvimento de Software Multiplataforma, Fatec Zona Leste.  
-**Equipe:** Rafael Ferreira dos Santos e Miguel Gomes de Lima Coyado Vieira.
+**Equipe:** Rafael Ferreira dos Santos e Miguel Gomes de Lima Coyado Vieira.  
+**Vídeo:**
 
 ## Descrição curta
 
@@ -46,5 +47,9 @@ Segundo a conclusão da documentação, a equipe entregou um sistema funcional i
 ## Minha participação
 
 Integrante da equipe de desenvolvimento do projeto, composta por dois estudantes.
+
+## Links
+
+<!-- Adicione aqui links de documentação, repositórios, demonstrações e outras referências. -->
 
 <!-- Revisão antes de publicar: a documentação não individualiza as responsabilidades de Rafael, não confirma qual banco foi adotado nem fornece links de repositórios específicos. A regressão linear aparece como objetivo, mas sua implementação não é confirmada na conclusão. A seção de evidências de testes não está preenchida. Não apresentar esses itens como entregas comprovadas sem validação adicional. -->

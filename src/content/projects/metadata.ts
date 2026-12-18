@@ -1,6 +1,6 @@
 import type { ProjectCategory } from "@/features/projects/types";
 
-// Sources: references/context/projects/*.md and the supplied CV / LinkedIn profile.
+// Sources: references/context/projects/<slug>/*.md and the supplied CV / LinkedIn profile.
 // Stacks describe the documented scope; descriptions distinguish plans from deliveries.
 export const metadata = [
   { id: "leafon", category: "academic", organization: "Fatec Zona Leste", stack: ["Kotlin", "Spring Boot", "Kotlin Multiplatform", "MQTT"], featured: true, imageSrc: "/leafOn.png", imageFit: "cover" },

@@ -2,7 +2,8 @@
 
 **Categoria:** Projeto acadêmico em equipe · Desenvolvimento web full stack
 
-**Ano:** 2023 | **Instituição:** Fatec Zona Leste — 2º semestre de Desenvolvimento de Software Multiplataforma
+**Ano:** 2023 | **Instituição:** Fatec Zona Leste — 2º semestre de Desenvolvimento de Software Multiplataforma  
+**Vídeo:**
 
 ## Descrição curta
 
@@ -35,5 +36,9 @@ Facilitar a comunicação entre clientes e a designer de sobrancelhas, oferecend
 ## Participação
 
 Integrante da equipe de cinco desenvolvedores do projeto interdisciplinar, com documentação de requisitos, regras de negócio, casos de uso e diagramas de atividades elaborada em equipe.
+
+## Links
+
+<!-- Adicione aqui links de documentação, repositórios, demonstrações e outras referências. -->
 
 <!-- Nota editorial: a documentação descreve o escopo planejado, sem comprovar a implementação final ou as contribuições individuais. O documento de requisitos menciona PagSeguro, enquanto os casos de uso detalham Mercado Pago; confirmar o provedor efetivamente utilizado antes de publicar. O JWT não deve ser apresentado como mecanismo de criptografia de senhas. -->
